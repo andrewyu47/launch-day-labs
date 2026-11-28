@@ -144,6 +144,8 @@ What has run:
 | The replay pass of `make check`, and the demo's replay | On 2026-11-28, with no key: every lab's solution passed from its recording, with and without `LAB_REPLAY_STRICT=1`, and `demo/demo.py --replay` finished 6 of 6 |
 | The failure rows (`make verify-failures`) | On 2026-11-28, 35 offline rows triggered, and all 35 printed what their sheet quotes |
 | `labkit.doctor --replay` | `11 ok, 1 warn, 0 failed` on 2026-11-28, as on the day of the live run. The warning is the missing `.env`, and the `replay lab 01` line passes from the recording. The doctor has not been run with `--live` |
+| GitHub Actions on Linux (`ci.yml`) | On 2026-11-28, on `ubuntu-latest`, with no key: the offline test suite passed, and every lab's solution passed from its recording |
+| The nightly freshness run (`nightly.yml`) | Run once by hand on 2026-11-28, on `ubuntu-latest`: with every dependency upgraded to its newest release, labkit's tests, the replay pass, and the quick-reference check all passed. The live pass was skipped, because the repository holds no key. It has not yet run on its schedule |
 
 What has not run:
 
@@ -157,8 +159,7 @@ What has not run:
 | Windows (`.env` encoding, console encoding, PowerShell commands) | **Not run** |
 | The Codespace (`.devcontainer/`) | **Not tested** |
 | Amazon Bedrock | Written from the documentation. **Not run** against a live AWS account |
-| GitHub Actions (`ci.yml`, `nightly.yml`), which run on Linux | Written. **Not run**, so nothing here has run on Linux either |
-| Replay on another operating system | **Not run.** Lab 03's recorded requests hold the sizes of the memory folders on the recording machine's disk, and another file system reports other sizes. Replay ignores that size column when it compares a request with the recorded one, so it prints no note for it, and strict replay does not stop on it. The offline tests check this for lab 03 and for demo step 3 with Linux-style folder sizes emulated on the Mac. Linux and Windows themselves are still not run |
+| Replay on Windows | **Not run.** Lab 03's recorded requests hold the sizes of the memory folders on the recording machine's disk, and another file system reports other sizes. Replay ignores that size column when it compares a request with the recorded one. Linux is covered by the GitHub Actions rows above. Windows itself is still not run |
 | Times in this repository | **Estimates** until a pilot with learners measures them |
 | Costs in dollars | **Estimates.** They are computed from the measured tokens below at list prices. No bill was read |
 
@@ -195,7 +196,7 @@ By the token counts above, one such run costs about $0.47 at list prices: about 
 
 ## The nightly freshness run
 
-[`.github/workflows/nightly.yml`](.github/workflows/nightly.yml) is written to run every night and on demand. It installs the locked versions and notes them, upgrades every dependency to its newest release, runs labkit's offline tests, then every lab's solution in replay with no secret, from the recordings in `labs/*/fixtures/`. When an `ANTHROPIC_API_KEY` repository secret exists, it also runs the labs live on Mondays and manual runs, and only that step sees the key. One live pass costs about $0.25 at list prices by the token counts above, an estimate. It checks that every quick reference was verified against the docs in the last 30 days. The quick references carry the date 2026-11-27, so verify them again, and give them a new date, by 2026-12-27: from 2026-12-28 that check fails. On a failure it opens or comments on one issue, `Nightly freshness run is failing`, and it closes that issue on the next green run. [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the offline checks on pushes and pull requests. Neither has run on GitHub Actions yet. GitHub disables scheduled workflows after 60 days without repository activity, so check the Actions tab if the nightly run stops appearing.
+[`.github/workflows/nightly.yml`](.github/workflows/nightly.yml) runs every night and on demand. It installs the locked versions and notes them, upgrades every dependency to its newest release, runs labkit's offline tests, then every lab's solution in replay with no secret, from the recordings in `labs/*/fixtures/`. When an `ANTHROPIC_API_KEY` repository secret exists, it also runs the labs live on Mondays and manual runs, and only that step sees the key. One live pass costs about $0.25 at list prices by the token counts above, an estimate. It checks that every quick reference was verified against the docs in the last 30 days. The quick references carry the date 2026-11-27, so verify them again, and give them a new date, by 2026-12-27: from 2026-12-28 that check fails. On a failure it opens or comments on one issue, `Nightly freshness run is failing`, and it closes that issue on the next green run. [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the offline checks on pushes and pull requests. Neither has run on GitHub Actions yet. GitHub disables scheduled workflows after 60 days without repository activity, so check the Actions tab if the nightly run stops appearing.
 
 ## How this was built
 
