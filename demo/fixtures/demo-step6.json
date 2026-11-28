@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "recorded_at": "2026-11-27T14:16:53Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/skills",
+        "body": {
+          "_multipart": true,
+          "_bytes": 10776
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaKa8ZXLhr8nL52nSye"
+        },
+        "body": {
+          "type": "skill",
+          "id": "skill_01G65uRFvWzui78dmWWsPCE4",
+          "display_name": "little-pika-returns",
+          "source": {
+            "type": "custom"
+          },
+          "latest_version_id": "skver_01XqSTBuFxxWtVcKEkhg86oF",
+          "created_at": "2026-11-27T14:16:45.152019Z",
+          "updated_at": "2026-11-27T14:16:45.152019Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam Okafor. I'd like to return the rain jacket from order PK-1003. Can I?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "container": {
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01G65uRFvWzui78dmWWsPCE4",
+                "version": "latest"
+              }
+            ]
+          },
+          "tools": [
+            {
+              "type": "code_execution_20250825",
+              "name": "code_execution"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaKd1hHdm8L91yQ5UrR"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaKdN2XHAYLiw3GzDR7",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_012C79vzKDxVXUMaX5QgSdnj",
+              "name": "text_editor_code_execution",
+              "input": {
+                "command": "view",
+                "path": "/skills/little-pika-returns/SKILL.md"
+              }
+            },
+            {
+              "type": "text_editor_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_012C79vzKDxVXUMaX5QgSdnj",
+              "content": {
+                "type": "text_editor_code_execution_view_result",
+                "file_type": "text",
+                "content": "---\nname: little-pika-returns\ndescription: \"Decide whether a Little Pika Gear Co. order item can be returned, and draft the reply to the customer. Use when a customer asks to return, refund, or exchange something they bought.\"\n---\n\n# Little Pika Gear Co. returns\n\nPika return procedure v1.\n\n1. For each item the customer names, run `python3 scripts/check_return.py <order_id> <sku>` from this folder. If you do not have the SKU, run the script with only the order id. It prints one line for every item on the order, with its name.\n2. Do not decide eligibility yourself; use the script's output.\n3. Reply in two or three sentences: what can be returned, what cannot and why, and the next step (a prepaid label by email within one business day).\n\nFor the policy wording, see POLICY.md.\n",
+                "num_lines": 15,
+                "start_line": 1,
+                "total_lines": 15
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01AxN2g9y8TycjHNuELcoNLS",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cd /skills/little-pika-returns && python3 scripts/check_return.py PK-1003; cat POLICY.md"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01AxN2g9y8TycjHNuELcoNLS",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "{\"order_id\": \"PK-1003\", \"sku\": \"JKT-RAIN-M-BLU\", \"name\": \"Drizzle rain jacket, men's M, blue\", \"eligible\": false, \"reasons\": [\"delivered 48 days ago, past the 30-day window\"]}\n# Little Pika Gear Co. return policy\n\nLittle Pika Gear Co. is a fictional shop invented for these labs. This policy is made up, like every order and product in the data folder.\n\n## The short version\n\nYou can return an item when all four of these are true:\n\n1. The order has been delivered.\n2. Today is within 30 days of the delivery date.\n3. The item is unused.\n4. The item was not sold as final sale.\n\nIf any one of them is false, the item cannot be returned. Each item on an order is decided on its own, so one order can hold an item that can come back and an item that cannot.\n\n## The return window\n\nThe window is 30 days and it starts on the delivery date, not the order date. Day 30 is still inside the window. Day 31 is outside it.\n\nAn order that has shipped but has not arrived cannot be returned yet. Ask the customer to wait for delivery, or to refuse the parcel at the door. An order that is still processing can be cancelled instead of returned. A cancelled order has nothing to return.\n\n## Item condition\n\nUnused means the item has not been taken on a trip, cooked on, slept in, or washed. Trying a jacket on at home or pitching a tent once in the living room still counts as unused, as long as the tags and packaging come back with it.\n\nUsed items cannot be returned. A stove that has been lit is used. A sleeping bag that has been slept in is used.\n\n## Final sale\n\nItems marked final sale cannot be returned or exchanged, even inside the window and even when unused. The product page and the order confirmation both say when an item is final sale.\n\n## What happens next\n\nWhen an item can be returned:\n\n1. We email a prepaid return label within one business day.\n2. The customer packs the item with its tags and packaging and drops it at any carrier location.\n3. We refund the original payment method within five business days of the item arriving at our warehouse.\n\nReturn shipping is free with the prepaid label. The original shipping charge is not refunded.\n\n## Exchanges\n\nAn exchange is a return plus a new order. The returned item has to pass the same four checks. The replacement ships once the return label has been scanned by the carrier.\n\n## Damaged or wrong items\n\nAn item that arrived damaged, or that is not what was ordered, is handled by a person and not by this procedure. Ask the customer for the order id and a photo, and tell them a team member will reply within one business day.\n\n## How to word the reply\n\n* Say what can be returned first, then what cannot.\n* Give the reason for each item that cannot come back, in plain words: the item has been used, the item was final sale, the order has not been delivered, or the 30 days have passed.\n* Do not offer store credit or a partial refund. This policy makes no exceptions.\n* Close with the next step: the prepaid label by email within one business day.\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            },
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQSkQYKEAgUGAI4AUIIdGhpbmtpbmcSDAQtPr29dkZjulZbcBoMhpJY4dDWLf5Cs9VlIjA13lntkKBKEZSphybrS43/gjb5SEiXtIsIVGw/miSGZEwSLhuxEuxkavx/pyr/0vwqrgWyG18IAkwrDvNorA7pl1Q8dONOnY4ANDN7/5TxYtVOBn6MJfAkqXzRjGcdnniW8A/f3LCK0vDOkGK9FU5w7g6f1Txr7D8Lnciby5saH+gu5KapoWssnwlXWQBOq6XHJXxxSCFj4/zwjT906STI5m6g9Yk+fFVcRUunrl2NzlKgNkeYaD+DqPijCxAZCJPLCoNkoZpH4Huqk6ku/I5h1JWKibGNNgpnI4Hp4V5qrNf+z7i/TYWJqygJLaNi8jar8QR7uiIPsjotP+l2NZ/xZCCFt0CvnodF7WW1u9Kibf0Ylzntto82JGoVolWTC20sTu6RtoKNKGIxaRvYk8ptkeof1x3iV+TJJab0ZaqnWsJnVSUkdQQgWVctAUL5ryDyXi3G1h4XU0xS6WUGgHgTqjo5vbUFseD/LYzgkP7LAj6ay+IHiOoqejoiwZZMuQ0f3HJlp3wcVggLDZp+eAdBCIV6TAk4LQqK0hERGpkfkiZ4ss/WfIWXacnym2CJKE0OTeH6JPc/VeBmG9TkuoYUVqn1nDV+s8iipUM7w+V/qZB5RenyhcBSU1lwLR1eoKdrqGsu2GaeL5YP99B/YBNZCv2Ipcthdg6ptyRseCRhBP3+FFtmZjioHqx+kkaBStSes8XI/Wly3IBG1N6L/WpB6hZTR1MWKZf5818dYsDjwElvkmT28DcbZBz93EX4z0lIkOPVlUG9logaWviOQloj9kiC3jyczI2LqNF46yfXhKVkCvx0N46ZLULhU9oqFNUCGqyS7D4TPBiM6amypPDh8nMbNGVgFa9TYQay4NmhjnQAL7bQVzgx9RsWly7i13P17kuZ3mXqF7o/wMN00kk/g323nCMhrmkhU+BAsFwkRxppvfm6WtOD1C9L6YlUfTSCx1YwgYPqmCvz1b8rCojjshgB"
+            },
+            {
+              "type": "text",
+              "text": "Hi Sam, I'm sorry, but we can't take back the Drizzle rain jacket (men's M, blue) from order PK-1003. It was delivered 48 days ago, and returns have to start within 30 days of delivery. If the jacket arrived damaged or isn't what you ordered, reply with your order number and a photo, and someone from our team will get back to you within one business day."
+            }
+          ],
+          "container": {
+            "id": "container_01A2GLYRjaBMkM6YjzS1zhHY",
+            "expires_at": "2026-11-27T15:16:50.166083Z",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01G65uRFvWzui78dmWWsPCE4",
+                "version": "skver_01XqSTBuFxxWtVcKEkhg86oF"
+              }
+            ]
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 12690,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 380,
+            "output_tokens_details": {
+              "thinking_tokens": 74
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard",
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            }
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/v1/skills/skill_01G65uRFvWzui78dmWWsPCE4",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaLBckU49Xfh9EFZjTY"
+        },
+        "body": {
+          "type": "skill_deleted",
+          "id": "skill_01G65uRFvWzui78dmWWsPCE4"
+        }
+      }
+    }
+  ]
+}

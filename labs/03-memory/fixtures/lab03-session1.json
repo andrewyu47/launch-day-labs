@@ -1,0 +1,465 @@
+{
+  "format": 1,
+  "recorded_at": "2026-11-27T14:15:03Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam, customer C-200. Please remember for next time: I wear US 10 wide in boots, and I want updates by text, not email."
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaAWASNtGsF8NNzC7ZE"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaAWEupezRq5mfDgXbH",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_01MEtdZ7z1FpbwkBgfGqmqaQ",
+              "name": "memory",
+              "input": {
+                "command": "view",
+                "path": "/memories"
+              },
+              "caller": {
+                "type": "direct"
+              }
+            }
+          ],
+          "container": null,
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2334,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 69,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam, customer C-200. Please remember for next time: I wear US 10 wide in boots, and I want updates by text, not email."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_01MEtdZ7z1FpbwkBgfGqmqaQ",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n64B\t/memories",
+                  "is_error": false,
+                  "tool_use_id": "toolu_01MEtdZ7z1FpbwkBgfGqmqaQ"
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaArqu4Gdk9Xkjv3jxd"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaArtNfggHFeP9EZoKZ",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_01DP4girzu3EbGrt18TN862S",
+              "name": "memory",
+              "input": {
+                "command": "create",
+                "path": "/memories/customers/C-200.md",
+                "file_text": "# Customer C-200 \u2014 Sam\n- Boot size: US 10 wide\n- Contact preference: updates by TEXT, not email\n"
+              },
+              "caller": {
+                "type": "direct"
+              }
+            }
+          ],
+          "container": null,
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2445,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 144,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam, customer C-200. Please remember for next time: I wear US 10 wide in boots, and I want updates by text, not email."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_01MEtdZ7z1FpbwkBgfGqmqaQ",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n64B\t/memories",
+                  "is_error": false,
+                  "tool_use_id": "toolu_01MEtdZ7z1FpbwkBgfGqmqaQ"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_01DP4girzu3EbGrt18TN862S",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "command": "create",
+                    "path": "/memories/customers/C-200.md",
+                    "file_text": "# Customer C-200 \u2014 Sam\n- Boot size: US 10 wide\n- Contact preference: updates by TEXT, not email\n"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "content": "File created successfully at: /memories/customers/C-200.md",
+                  "is_error": false,
+                  "tool_use_id": "toolu_01DP4girzu3EbGrt18TN862S"
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaB3Vc2DjLsHojA1JxD"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaB3ZpYeKuqNLmpqU59",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "I've saved your preferences, Sam: you wear US 10 wide in boots, and you want updates by text instead of email. I'll check these the next time you contact us under C-200. Is there anything else I can help with today?"
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2613,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 69,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python and uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Lab run output
+.lab-results*.jsonl
+issue.md
+versions-*.json
+labs/03-memory/memories/
+labs/06-skills/.skill_id
+*.tmp
+# Recordings waiting for their lab's checks to pass (scripts/run_labs.py promotes them)
+*.json.new
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

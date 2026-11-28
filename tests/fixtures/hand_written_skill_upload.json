@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {"note": "Hand-written test fixture for a Skills upload (multipart). Not a recording; the response field set is minimal."},
+  "interactions": [
+    {
+      "request": {"method": "POST", "path": "/v1/skills", "body": {"_multipart": true, "_bytes": 0}},
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json", "request-id": "req_handwritten_skill"},
+        "body": {"id": "skill_01TEST", "type": "skill", "display_name": "s", "latest_version_id": "skver_01TEST"}
+      }
+    }
+  ]
+}

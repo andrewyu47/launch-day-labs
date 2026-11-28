@@ -1,0 +1,397 @@
+{
+  "format": 1,
+  "recorded_at": "2026-11-27T14:16:37Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Has my order PK-1004 shipped, and if the boots are out of stock, when are they back?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "description": "Order id, such as PK-1001",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "lookup_orderArguments"
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "description": "Product SKU, such as TENT-2P-FERN",
+                    "title": "Sku",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "title": "check_stockArguments"
+              }
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaJpaCKMUnvJWQbJXsx"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaJpf9ckaxG35m7XPb7",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_018zyrzZF6H6z974dR6F3J2Z",
+              "name": "lookup_order",
+              "input": {
+                "order_id": "PK-1004"
+              },
+              "caller": {
+                "type": "direct"
+              }
+            }
+          ],
+          "container": null,
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 729,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 55,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Has my order PK-1004 shipped, and if the boots are out of stock, when are they back?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_018zyrzZF6H6z974dR6F3J2Z",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "order_id": "PK-1004"
+                  },
+                  "name": "lookup_order",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "tool_use_id": "toolu_018zyrzZF6H6z974dR6F3J2Z",
+                  "type": "tool_result",
+                  "content": "{\"order_id\": \"PK-1004\", \"customer_id\": \"C-200\", \"status\": \"processing\", \"ordered\": \"2026-11-19\", \"delivered\": null, \"items\": [{\"sku\": \"BOOT-HIKE-10\", \"qty\": 1, \"condition\": \"unused\", \"name\": \"Scree mid hiking boot, US 10\", \"price_usd\": 179.0}]}",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "description": "Order id, such as PK-1001",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "lookup_orderArguments"
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "description": "Product SKU, such as TENT-2P-FERN",
+                    "title": "Sku",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "title": "check_stockArguments"
+              }
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaJsWomGNhCoiY7y2zS"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaJsZnHs2C1peMX5F2r",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_01926BvdLR4HQu22yWJhtwR1",
+              "name": "check_stock",
+              "input": {
+                "sku": "BOOT-HIKE-10"
+              },
+              "caller": {
+                "type": "direct"
+              }
+            }
+          ],
+          "container": null,
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 909,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 59,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Has my order PK-1004 shipped, and if the boots are out of stock, when are they back?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_018zyrzZF6H6z974dR6F3J2Z",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "order_id": "PK-1004"
+                  },
+                  "name": "lookup_order",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "tool_use_id": "toolu_018zyrzZF6H6z974dR6F3J2Z",
+                  "type": "tool_result",
+                  "content": "{\"order_id\": \"PK-1004\", \"customer_id\": \"C-200\", \"status\": \"processing\", \"ordered\": \"2026-11-19\", \"delivered\": null, \"items\": [{\"sku\": \"BOOT-HIKE-10\", \"qty\": 1, \"condition\": \"unused\", \"name\": \"Scree mid hiking boot, US 10\", \"price_usd\": 179.0}]}",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_01926BvdLR4HQu22yWJhtwR1",
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "input": {
+                    "sku": "BOOT-HIKE-10"
+                  },
+                  "name": "check_stock",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "tool_use_id": "toolu_01926BvdLR4HQu22yWJhtwR1",
+                  "type": "tool_result",
+                  "content": "{\"sku\": \"BOOT-HIKE-10\", \"name\": \"Scree mid hiking boot, US 10\", \"in_stock\": 0, \"restock_date\": \"2026-11-28\"}",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "description": "Order id, such as PK-1001",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "lookup_orderArguments"
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "description": "Product SKU, such as TENT-2P-FERN",
+                    "title": "Sku",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "title": "check_stockArguments"
+              }
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaJwL14WoiY8YMjaXbc"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaJwPiLCkaBSn9Q2c4U",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQS9QUKEAgUGAI4AUIIdGhpbmtpbmcSDOenGUcy7MBG/qAWSRoMfa9RZKgjxz+s4Ad4IjBawIimRaUNJGq10g15C0ThpxPfH9zbW3XzidNMIzDGy1ZvxhLzqqaX7oaeenUOgVMqkgXufQtY/sBeavhofj15IfmBGReSSzRG/VODTNLNOhbCOiJoE1ahmlVtkpirc2cd3c8i1R4ozSbwdZNgY7Widq4G0TIZC+FgH7bP9w+tqZYHOfCMF6qwimEQuIGCrzosjjUI3ikVJMlqGhYVIUnqu9BSL89D0PCyTRxOR3jO6uj0Me8gGqMRB54ePPy5s0RGLY/jQL2b4I+0wMyyu5448I3OQir5/bVMQcI4hj1uCu+UAnJ30ieQYZBmwiGZMwsi/yDsRzSZi9X/L7g3h5fOO1mxkt9SJ1B4dtZtDYeHE9aP7SK0RZZ8WmM5D1m8JrLEmQ8H+Cy82AhAN2ae0lA9J1zTTj9mY5K+lcLlVoVsfKQrJadiS5CutuMdv7EuK3XDzzqfrglUqsohi3pCWVpfma2DtSl/EszwLNpqBXMW73kcQTisPSxnoBRPyVsILscPDWbOdSV/3OanVw0lnso0/5UOvq1lkOrSC+uKtgTdSs2VxrqXx1GDr64fqNc0dcX9B9XtNj8HM98sKQtXWmB/HRm02TK4RhFyPCOQiF3GmSssnjFHJ7FTAzg2oFzw7i1HHRPX472DR/1bNfNLzpGEL1QsI5k5gNbAZU7gLxm5tMwonT6giZlE105+LoM486q9MkWcV8YrbCYb1lYsWd+9xKHzwg4NfVeqyiR0XYz8843h0al07tO6/E90kdJyQHiH6kVSiSmO6WylcNl9R3nDTbUifmgSEJOw2VDha6qKMt/HELa0F95Bi0l/zRpPvEbpFJNhyOlggUGLssNirh/2Bun5ui/SjAe+ZW0iFnsUUOtoYvME9V4Ge8FFOcuudRcyau8j+fAeBJrCtF/tChoTXynpBzbdw0b/VDbOt0cuXzBlIypPGAE="
+            },
+            {
+              "type": "text",
+              "text": "Order PK-1004 hasn't shipped yet. It's still processing. The Scree mid hiking boots (US 10) in your order are out of stock right now, and we expect more on November 28, 2026."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1034,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 121,
+            "output_tokens_details": {
+              "thinking_tokens": 54
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "recorded_at": "2026-11-27T14:15:54Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/skills",
+        "body": {
+          "_multipart": true,
+          "_bytes": 10776
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaEei1AMvtW4Hw5HJH5"
+        },
+        "body": {
+          "type": "skill",
+          "id": "skill_018kGWV9vBBLXXbGyVRwqAzK",
+          "display_name": "little-pika-returns",
+          "source": {
+            "type": "custom"
+          },
+          "latest_version_id": "skver_01WX4Tao3WyXVDAfoTeGb6PW",
+          "created_at": "2026-11-27T14:15:38.531310Z",
+          "updated_at": "2026-11-27T14:15:38.531310Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/v1/skills/skill_018kGWV9vBBLXXbGyVRwqAzK",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaFqtynBj82QCZYPZN1"
+        },
+        "body": {
+          "type": "skill_deleted",
+          "id": "skill_018kGWV9vBBLXXbGyVRwqAzK"
+        }
+      }
+    }
+  ]
+}

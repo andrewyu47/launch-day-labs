@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {"note": "Hand-written test fixture in the documented Messages API response shape. Not a recording."},
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 1024,
+          "messages": [{"role": "user", "content": "Which shop is this?"}],
+          "model": "claude-opus-5-5"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json", "request-id": "req_handwritten_0001"},
+        "body": {
+          "id": "msg_handwritten_0001",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {"type": "thinking", "thinking": "", "signature": "handwritten-signature"},
+            {"type": "text", "text": "This is Little Pika Gear Co., a fictional outdoor-gear shop."}
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {"input_tokens": 14, "output_tokens": 18, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+        }
+      }
+    }
+  ]
+}

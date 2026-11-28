@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {
+    "note": "Hand-written test data in the documented Messages API and Skills API response shapes. Not a recording: nothing here came from the live API."
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Do you sell gift cards?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "container": {
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "latest"
+              }
+            ]
+          },
+          "tools": [
+            {
+              "type": "code_execution_20250825",
+              "name": "code_execution"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_01HandWrittenLab06OffTopic1"
+        },
+        "body": {
+          "id": "msg_01HandWrittenLab06OffTopic1",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "text",
+              "text": "I don't have information about gift cards. I can help with returns, though: send me your order id and the item you'd like to send back."
+            }
+          ],
+          "container": {
+            "id": "container_01HandWrittenLab06OffTopic",
+            "expires_at": "2026-11-27T19:00:00Z",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "skver_01HandWrittenLab06Test"
+              }
+            ]
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 2890,
+            "output_tokens": 45,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

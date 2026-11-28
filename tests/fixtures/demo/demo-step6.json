@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {
+    "note": "Hand-written test data for step 6 of demo/demo.py, in the documented Messages API and Skills API response shapes. Not a recording: no model wrote these replies. The request bodies are what the labs' solution code sent when demo.py ran offline against these replies on macOS."
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/skills",
+        "body": {
+          "_multipart": true,
+          "_bytes": 10776
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_demo6_1"
+        },
+        "body": {
+          "id": "skill_01HandWrittenDemoStep6",
+          "type": "skill",
+          "display_name": "little-pika-returns",
+          "latest_version_id": "skver_01HandWrittenDemoStep6",
+          "source": {
+            "type": "custom"
+          },
+          "created_at": "2026-11-27T18:00:00Z",
+          "updated_at": "2026-11-27T18:00:00Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam Okafor. I'd like to return the rain jacket from order PK-1003. Can I?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "container": {
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenDemoStep6",
+                "version": "latest"
+              }
+            ]
+          },
+          "tools": [
+            {
+              "type": "code_execution_20250825",
+              "name": "code_execution"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_demo6_2"
+        },
+        "body": {
+          "id": "msg_handwritten_demo6_2",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "handwritten-signature-demo6-2"
+            },
+            {
+              "type": "text",
+              "text": "I'll check that with the returns procedure."
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_handwritten_demo6_1",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cat /skills/little-pika-returns/SKILL.md"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_handwritten_demo6_1",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "---\nname: little-pika-returns\ndescription: \"Decide whether a Little Pika Gear Co. order item can be returned, and draft the reply to the customer. Use when a customer asks to return, refund, or exchange something they bought.\"\n---\n\n# Little Pika Gear Co. returns\n\nPika return procedure v1.\n\n1. For each item the customer names, run `python3 scripts/check_return.py <order_id> <sku>` from this folder. If you do not have the SKU, run the script with only the order id. It prints one line for every item on the order, with its name.\n2. Do not decide eligibility yourself; use the script's output.\n3. Reply in two or three sentences: what can be returned, what cannot and why, and the next step (a prepaid label by email within one business day).\n\nFor the policy wording, see POLICY.md.\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_handwritten_demo6_2",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cd /skills/little-pika-returns && python3 scripts/check_return.py PK-1003 JKT-RAIN-M-BLU"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_handwritten_demo6_2",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "{\"order_id\": \"PK-1003\", \"sku\": \"JKT-RAIN-M-BLU\", \"name\": \"Drizzle rain jacket, men's M, blue\", \"eligible\": false, \"reasons\": [\"delivered 48 days ago, past the 30-day window\"]}\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            },
+            {
+              "type": "text",
+              "text": "Sorry, Sam: the Drizzle rain jacket from order PK-1003 can't be returned. It was delivered 48 days ago, and our return window is 30 days from delivery."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 3420,
+            "output_tokens": 260,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "container": {
+            "id": "container_01HandWrittenDemoStep6",
+            "expires_at": "2026-11-27T19:00:00Z",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenDemoStep6",
+                "version": "skver_01HandWrittenDemoStep6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

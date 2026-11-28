@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {
+    "note": "Hand-written test data in the documented Messages API and Skills API response shapes. Not a recording: nothing here came from the live API."
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/skills",
+        "body": {
+          "_multipart": true,
+          "_bytes": 10777
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_01HandWrittenLab06Test"
+        },
+        "body": {
+          "id": "skill_01HandWrittenLab06Test",
+          "type": "skill",
+          "display_name": "little-pika-returns",
+          "latest_version_id": "skver_01HandWrittenLab06Test",
+          "source": {
+            "type": "custom"
+          },
+          "created_at": "2026-11-27T18:00:00Z",
+          "updated_at": "2026-11-27T18:00:00Z"
+        }
+      }
+    }
+  ]
+}

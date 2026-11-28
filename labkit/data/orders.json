@@ -1,0 +1,24 @@
+{
+  "note": "Fictional orders for the fictional Little Pika Gear Co. The shop clock is fixed at shop_today so each tool gives the same result in any year.",
+  "shop_today": "2026-11-20",
+  "return_window_days": 30,
+  "customers": [
+    {"customer_id": "C-100", "name": "Rosa Delgado", "email": "rosa@example.com"},
+    {"customer_id": "C-200", "name": "Sam Okafor", "email": "sam@example.com"},
+    {"customer_id": "C-300", "name": "Mei Tanaka", "email": "mei@example.com"}
+  ],
+  "orders": [
+    {"order_id": "PK-1001", "customer_id": "C-100", "status": "delivered", "ordered": "2026-11-02", "delivered": "2026-11-06",
+     "items": [{"sku": "TENT-2P-FERN", "qty": 1, "condition": "unused"}, {"sku": "STOVE-CAN-MINI", "qty": 1, "condition": "used"}]},
+    {"order_id": "PK-1002", "customer_id": "C-100", "status": "shipped", "ordered": "2026-11-17", "delivered": null, "carrier": "UPS", "eta": "2026-11-22",
+     "items": [{"sku": "PAD-INS-R4", "qty": 2, "condition": "unused"}]},
+    {"order_id": "PK-1003", "customer_id": "C-200", "status": "delivered", "ordered": "2026-09-28", "delivered": "2026-10-03",
+     "items": [{"sku": "JKT-RAIN-M-BLU", "qty": 1, "condition": "unused"}]},
+    {"order_id": "PK-1004", "customer_id": "C-200", "status": "processing", "ordered": "2026-11-19", "delivered": null,
+     "items": [{"sku": "BOOT-HIKE-10", "qty": 1, "condition": "unused"}]},
+    {"order_id": "PK-1005", "customer_id": "C-300", "status": "delivered", "ordered": "2026-11-08", "delivered": "2026-11-12",
+     "items": [{"sku": "HDLP-300", "qty": 1, "condition": "unused"}, {"sku": "BOOT-HIKE-10W", "qty": 1, "condition": "unused"}]},
+    {"order_id": "PK-1006", "customer_id": "C-300", "status": "cancelled", "ordered": "2026-10-30", "delivered": null,
+     "items": [{"sku": "BAG-20F-SLATE", "qty": 1, "condition": "unused"}]}
+  ]
+}

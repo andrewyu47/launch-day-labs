@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "recorded_at": "2026-11-27T14:16:12Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam Okafor. My order number is PK-1004. Please keep it in mind."
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences.\nIf you cannot find something, say so and ask for the order id."
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaGkZ3mFVsNuSmQzwKN"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaGkdFvghCDvxxb9DrN",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQShgYKEAgUGAI4AUIIdGhpbmtpbmcSDHkHr1jHFc2blnm5bxoMWx+eaSSQNbkI85xTIjACg1KgaaGWKuZh6/qYRs7LljXyI2YNtRNUUSgZvY7c3IqpJVIwoQsw3cPBzmdnzQ8qowUmaLL0XLUQYozefkajOdN8W+gHElFjurT4JRiUXFyUpSLBH445i8HeLDmuEqkF5b4D/dK7gNFFZMSLTrgEpS3Qajmi5RbdHtHDmr6rg5CIkXyjr7y1GxjT6y+1BXxvPRpCB4MD+MCqL+u0FwVPXrLs0ul+Fk+LSxdD40pINM0T4MT/XXx7l92oKpYQ1XUHuBq9FxHUh7mY5pa20/tyoQOMqJTmBlxD9LLzuIUip44MoQOwbcZioN/LSXbGm7GBd8Q6R6LbJX4KjhsrAv3Q0Tvc4YtoSyTSxGYahC/vITBdQYhoIuqXsAcLGnlcbwxxgAogisNuHVKaYqa0d8t1htfHRJMzKcD0luTU+eHdK1MbZsD5ty1Y0Nw5C/QGDz8Lus7r1mJ+XHzEutZgh2r2V5EgPHL2CVKCIqvRzVJBc171mPdV53Nyo2IV0n3C5hqjm/zcx2NEDuvsHL6nnghAVUcxE4G2OeDpSCIaxqgWeagOJe6lDQbogP/OItEAeuuapKwKnhi9HU5EMJHexXf25ObBHryfAmsyBuQU2EzwZ3idu4A8kHliei11JbyW2p2JTelsWUW23Jaipwzrz820dvA1B0HXSe4CyhBqEDc2y6ygzAq/oIPytYzRGGCDLvnyCfd1LeRbInPxz9RxVFRTdC2w4MadCzw7t16yorDAqv4ByoOu2OsfrZZm33ZUP3vk7OMe5Zf0tpkxpH/pGyzaMM47MyAYqN1pA+wiPpHjsLrthpOMmgryHIa2zv13JQ6II+mRrUaWEC1wE6wtMJgumwRApnJCzwSu6bLh0PO6Srl4T2NWfRUa+6k6ZUDat1sY08RZn3yl//NOVCIOc10lguEQvM2Cux2RDhWmUNhursKK00zl8DV/CMCHkfE3EHzNTQFXIa8YAQ=="
+            },
+            {
+              "type": "text",
+              "text": "Hi Sam, thanks for reaching out! I've noted your order number, PK-1004, and will keep it in mind for the rest of our chat. What can I help you with today?"
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 106,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 123,
+            "output_tokens_details": {
+              "thinking_tokens": 66
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "What was my order number?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences.\nIf you cannot find something, say so and ask for the order id."
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaGt6U8ZCsvybDe8JGn"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaGt9wq7158oWro42WN",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQSpAcKEAgUGAI4AUIIdGhpbmtpbmcSDA8J1zWSfb1G9J2W7RoMMZIX3eggc3d7XqAyIjBeNdEr4e9TYLIhOtmPhmIr8BFHwnklZ7mUhLfIpaFZReJFlViv/MZuPbaDJkKgLn4qwQYhUcEevYOpYkZDqx0i0JNaY7L3Ur5/SbstEho4Gz3tlNoYOSvCzojptJa0ziSg3j1CkgGysMPyS8xg6/fFSD+m6PKmDsWqS1wCxA8yI6tSNHDo851zroHiIE0NK0WZzqUTBCxgKOYpPXsJyt+yx8ZtVlqgJa3A+bdlfeFqh+w8eE1QHMhxTc4FLAmsBAC6RaebhLqJy+p6h1/UDgYubtz9Krx0BPG+d2awoKytAOZt+wxL/58S9ok5xuLrE7y0uR34smryE7gXY3o4HY68Zd7Cqs2GbRkJpD7vL6uTofOL5QTwQ/wGYb92XfeXw5vPt1Ys0DCsGe2YXFSPigrBMmNDYfwvzJJDgs8aqj7QCrc1W95qGJpSbm8NtuRpb1kBAzwpMEsiVFdwzBq93E/w5zjgTzpPsTsNNt1QBuLUXY4AJgO4StWRogzKatVMWIiDGelOP8XeRdxGwaTMbE5labRkTK17dfbZGB3Q3iK6fWcObWsU+UuHxeU3S59J70ZC13s0HmBysDTvh0rrhMtFB66TtYaJAtQNW+zINZTberKpsydwDjd1csE1R6NCKGy/uV4ta/VPTIbRnAHRae2A6Vtw2+Zllh2nPAKRoOfG1nVX68DRAuocztY18YWymTZgbiHSHNHTB9n0a0ncMqnXFG0N1Jcs07QL8IUUg6wBXcONHgKlL/QSQ8Gh5K1MWZiwUdFIUTKBRmkHYebFvLbrJApuZJyAW5UISwxyGRphjK9nG+IpGvzd+oZh6H3GCTPaDnZcDQdqEwAuAtIZPAUwbIAfWGpQ0JWXArGeVFkeUyA3iRwrPssFtus9NaetxRAye02+YLHYp45PKBjDqzKVBKiG9XjJ9eX4ZH9ryYNwsm7Y/XVI322JVDnsK0Nrti11KD7hG+E0b2K7E+YwaQKRsOn979usJ6IYg7inc4OmK7T6C2sxjhmsmevwjuz6Qa8E1NIrPVofpGZZkhVvmfbNj1h/BlArZNmQ+MNCzzbG7C1m/KyYcYH8k/zkSQ+Rf83vWvBsTChoKbavyyvg7bUEPEwfTpFp+eBkfT9GXMCDrxYZ2xCY9gjiH4o+m6djJOu75X422qElQx8uB8sMuJue5t136RgB"
+            },
+            {
+              "type": "text",
+              "text": "I'm sorry, but I can't look up your order number from here. You should find it in your order confirmation email or on your receipt. If you have it, please share the order ID and I'll gladly help with your order."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 78,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 173,
+            "output_tokens_details": {
+              "thinking_tokens": 110
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam Okafor. My order number is PK-1004. Please keep it in mind."
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences.\nIf you cannot find something, say so and ask for the order id."
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaH3W2DxWCmb3KFjnFd"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaH3ajbTwjoYtBYTadR",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQS8QUKEAgUGAI4AUIIdGhpbmtpbmcSDKmJwSLNpdQ6bvu/0BoMh1nioBYLu19swu7dIjAUTrI5OwrIMkhw6P8ljugQ5fBHresiXy0c4GEfjXUfX2jlFgltKmFsisWHcO9Y4NcqjgXCE2UiIe73ZT5XwI/StiGWxlhTmsF1Lo1S7QzPQQaW9NUkW92upn9iCeSDoi5EPNcqU6vzgemcWnlyAYHf8QA46lSURMBGS4C75uhnS1BwUWYBxskGOPIVUn6d8qjqsmM1hKmXG7sskXJ91g+PNn8NC8++PcP6KLrgwQR0x5iz9MZLWwq8LdhGI8849m6hv4s28p+o8+4AzUTyUxTYHQkKldCUCuKpbj+yncQn6yFCrYRucwqW852YWXgObYuU3sStzgGqV1pl4qH6Vf1fJPcZd6CqHvSJLJFdoyYfALERIV2N6lN46A8thHb5idk5mI0fLRPjOTO9k15r1XS9nPZuB6CauZOCTLqB5ZUIHZKvvc/IgP5Q7J2i6NnwHAX5sE/Eku+/PtzEDa+Sp6myyHxNVW3X/6WnnxMJiMuc1CBvZIHx3X66WyzlFcOVoMCSHatWSuMbgzFR1qNCYXJ0Hg8r5FpjzajBLRM4zzcCCTYdkdrPv61ow/UXDimqKCXshrIrJNdvkB8D7Irnnl1Tqf0OpGM8kAFxcJS0OPJBpUqknbx+aJeFV9UBen1e65mxvu8RQ+K3elCTD6ev5rfOUskRMpi3GZzsx/F4smu1DF+/0eccgy7LJt+WZQgstliV7AAnvhiWHlluefy84JCAzCeOMd/cKDbPfzPRuoElJDbI0oZY89X4lcbzAExLoFNIv/KQ6+0k3I0KtEMSRMLiGo/81IRFs2X55NqCXhtRUUbl5m4TD2yev/uVY1g6LNqL/apWf23t/SEONaRa1sLg1y0cHFO67v3k4KRXMvQT77S12EV9zPzmh2+PhdFt0pVgcEtVi+LwiGvanEm9EWoqZG4QYw+78fwtEUgSYyB48cwYAQ=="
+            },
+            {
+              "type": "text",
+              "text": "Hi Sam, thanks for reaching out! I've noted your order number, PK-1004, for our conversation. How can I help you with it today?"
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 106,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 107,
+            "output_tokens_details": {
+              "thinking_tokens": 60
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, I'm Sam Okafor. My order number is PK-1004. Please keep it in mind."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "CAQS8QUKEAgUGAI4AUIIdGhpbmtpbmcSDKmJwSLNpdQ6bvu/0BoMh1nioBYLu19swu7dIjAUTrI5OwrIMkhw6P8ljugQ5fBHresiXy0c4GEfjXUfX2jlFgltKmFsisWHcO9Y4NcqjgXCE2UiIe73ZT5XwI/StiGWxlhTmsF1Lo1S7QzPQQaW9NUkW92upn9iCeSDoi5EPNcqU6vzgemcWnlyAYHf8QA46lSURMBGS4C75uhnS1BwUWYBxskGOPIVUn6d8qjqsmM1hKmXG7sskXJ91g+PNn8NC8++PcP6KLrgwQR0x5iz9MZLWwq8LdhGI8849m6hv4s28p+o8+4AzUTyUxTYHQkKldCUCuKpbj+yncQn6yFCrYRucwqW852YWXgObYuU3sStzgGqV1pl4qH6Vf1fJPcZd6CqHvSJLJFdoyYfALERIV2N6lN46A8thHb5idk5mI0fLRPjOTO9k15r1XS9nPZuB6CauZOCTLqB5ZUIHZKvvc/IgP5Q7J2i6NnwHAX5sE/Eku+/PtzEDa+Sp6myyHxNVW3X/6WnnxMJiMuc1CBvZIHx3X66WyzlFcOVoMCSHatWSuMbgzFR1qNCYXJ0Hg8r5FpjzajBLRM4zzcCCTYdkdrPv61ow/UXDimqKCXshrIrJNdvkB8D7Irnnl1Tqf0OpGM8kAFxcJS0OPJBpUqknbx+aJeFV9UBen1e65mxvu8RQ+K3elCTD6ev5rfOUskRMpi3GZzsx/F4smu1DF+/0eccgy7LJt+WZQgstliV7AAnvhiWHlluefy84JCAzCeOMd/cKDbPfzPRuoElJDbI0oZY89X4lcbzAExLoFNIv/KQ6+0k3I0KtEMSRMLiGo/81IRFs2X55NqCXhtRUUbl5m4TD2yev/uVY1g6LNqL/apWf23t/SEONaRa1sLg1y0cHFO67v3k4KRXMvQT77S12EV9zPzmh2+PhdFt0pVgcEtVi+LwiGvanEm9EWoqZG4QYw+78fwtEUgSYyB48cwYAQ==",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "text": "Hi Sam, thanks for reaching out! I've noted your order number, PK-1004, for our conversation. How can I help you with it today?",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": "What was my order number?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences.\nIf you cannot find something, say so and ask for the order id."
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChTaH9bdihaDBJdDMCEQP"
+        },
+        "body": {
+          "model": "claude-opus-5-5",
+          "id": "msg_011ChTaH9gqhYXQDDgQZtTsg",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Your order number is PK-1004. Is there anything you'd like help with on that order?"
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 223,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 28,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    }
+  ]
+}

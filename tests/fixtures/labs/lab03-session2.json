@@ -1,0 +1,839 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {
+    "note": "Hand-written test data for lab 03 in the documented Messages API response shape. Not a recording: no model wrote these replies. The request bodies are what labs/03-memory/solution.py sent when it ran offline against these replies on macOS. The folder sizes in the memory listings (64B, 96B) come from the disk, so they differ on Linux and Windows."
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam again (C-200). Are the Scree boots in my size in stock?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_0321"
+        },
+        "body": {
+          "id": "msg_handwritten_0321",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "handwritten-signature-0321"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_handwritten_0321",
+              "name": "memory",
+              "input": {
+                "command": "view",
+                "path": "/memories"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1551,
+            "output_tokens": 58,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam again (C-200). Are the Scree boots in my size in stock?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0321",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0321",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0321",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n96B\t/memories\n105B\t/memories/preferences.md",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_0322"
+        },
+        "body": {
+          "id": "msg_handwritten_0322",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_handwritten_0322",
+              "name": "memory",
+              "input": {
+                "command": "view",
+                "path": "/memories/preferences.md"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1672,
+            "output_tokens": 49,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam again (C-200). Are the Scree boots in my size in stock?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0321",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0321",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0321",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n96B\t/memories\n105B\t/memories/preferences.md",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_handwritten_0322",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories/preferences.md"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0322",
+                  "content": "Here's the content of /memories/preferences.md with line numbers:\n     1\t# Customer C-200 (Sam)\n     2\t\n     3\t- Boot size: US 10 wide\n     4\t- Contact preference: updates by text message, not email\n     5\t",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_0323"
+        },
+        "body": {
+          "id": "msg_handwritten_0323",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "handwritten-signature-0323"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_handwritten_0323",
+              "name": "find_products",
+              "input": {
+                "query": "Scree wide"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1790,
+            "output_tokens": 66,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam again (C-200). Are the Scree boots in my size in stock?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0321",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0321",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0321",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n96B\t/memories\n105B\t/memories/preferences.md",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_handwritten_0322",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories/preferences.md"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0322",
+                  "content": "Here's the content of /memories/preferences.md with line numbers:\n     1\t# Customer C-200 (Sam)\n     2\t\n     3\t- Boot size: US 10 wide\n     4\t- Contact preference: updates by text message, not email\n     5\t",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0323",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0323",
+                  "input": {
+                    "query": "Scree wide"
+                  },
+                  "name": "find_products",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0323",
+                  "content": "{\"query\": \"Scree wide\", \"matches\": [{\"sku\": \"BOOT-HIKE-10W\", \"name\": \"Scree mid hiking boot, US 10 wide\", \"price_usd\": 179.0}]}",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_0324"
+        },
+        "body": {
+          "id": "msg_handwritten_0324",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_handwritten_0324",
+              "name": "check_stock",
+              "input": {
+                "sku": "BOOT-HIKE-10W"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1893,
+            "output_tokens": 47,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, it's Sam again (C-200). Are the Scree boots in my size in stock?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0321",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0321",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0321",
+                  "content": "Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:\n96B\t/memories\n105B\t/memories/preferences.md",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_handwritten_0322",
+                  "input": {
+                    "command": "view",
+                    "path": "/memories/preferences.md"
+                  },
+                  "name": "memory",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0322",
+                  "content": "Here's the content of /memories/preferences.md with line numbers:\n     1\t# Customer C-200 (Sam)\n     2\t\n     3\t- Boot size: US 10 wide\n     4\t- Contact preference: updates by text message, not email\n     5\t",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "handwritten-signature-0323",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "id": "toolu_handwritten_0323",
+                  "input": {
+                    "query": "Scree wide"
+                  },
+                  "name": "find_products",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0323",
+                  "content": "{\"query\": \"Scree wide\", \"matches\": [{\"sku\": \"BOOT-HIKE-10W\", \"name\": \"Scree mid hiking boot, US 10 wide\", \"price_usd\": 179.0}]}",
+                  "is_error": false
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "id": "toolu_handwritten_0324",
+                  "input": {
+                    "sku": "BOOT-HIKE-10W"
+                  },
+                  "name": "check_stock",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_handwritten_0324",
+                  "content": "{\"sku\": \"BOOT-HIKE-10W\", \"name\": \"Scree mid hiking boot, US 10 wide\", \"in_stock\": 3}",
+                  "is_error": false
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "system": "You are the support assistant for Little Pika Gear Co., a small outdoor-gear shop.\nAnswer in two or three short sentences. Use the tools to look things up instead of guessing.\nIf you cannot find something, say so and ask for the order id.\nUse your memory tool to keep and recall each customer's preferences.",
+          "tools": [
+            {
+              "name": "lookup_order",
+              "description": "Look up one Little Pika Gear Co. order by its id, such as PK-1001. Call this whenever the customer mentions an order id or asks about an order's status, items, or delivery.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Order id, such as PK-1001"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "check_stock",
+              "description": "Check how many units of one product SKU are in stock and, when none are, the restock date. Call this when the customer asks whether something is available. SKUs appear in order lookups.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Product SKU, such as TENT-2P-FERN"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "find_products",
+              "description": "Search the Little Pika Gear Co. catalog by words in the product name or SKU, such as 'Scree wide'. Call this when the customer names a product but you do not have its SKU.",
+              "strict": true,
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Words from the product name, such as Scree wide"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "memory_20250818",
+              "name": "memory"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_0325"
+        },
+        "body": {
+          "id": "msg_handwritten_0325",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "text",
+              "text": "Good news, Sam: the Scree mid hiking boot in US 10 wide is in stock, with 3 left. If you order a pair, I'll send your updates by text."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 1978,
+            "output_tokens": 41,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

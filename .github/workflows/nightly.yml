@@ -1,0 +1,138 @@
+name: Nightly freshness run
+
+# Runs every lab's solution against the newest released SDKs.
+# The replay pass needs no secrets: it answers from the recordings in
+# labs/*/fixtures/. The live pass runs only when an ANTHROPIC_API_KEY repository
+# secret exists, and by default only on Mondays and manual runs. One live pass
+# costs about $0.25 at list prices, by the token counts of the one run recorded
+# on 2026-11-27 (an estimate; LAB_SPEC.md 5.8). Set the repository variable
+# LIVE_DAILY to "true" to run it every night instead.
+#
+# Written, not yet run on GitHub Actions.
+#
+# GitHub disables scheduled workflows in a public repository after 60 days with
+# no repository activity. If the nightly run stops appearing, check the Actions tab.
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # 09:17 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nightly-freshness
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Only a yes or no reaches the job environment. The key itself is given
+      # to the live step alone, never to the steps that install new releases.
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      LIVE_DAILY: ${{ vars.LIVE_DAILY == 'true' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      # Pinned to release tags that declare the Node 24 runtime. Pinning to
+      # commit SHAs is stricter; see LAB_SPEC.md 5.7.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the locked versions and note them
+        run: |
+          uv sync --locked --all-extras
+          uv run --no-sync python scripts/sdk_versions.py > versions-before.json
+          cat versions-before.json
+
+      - name: Upgrade to the newest released SDKs
+        run: |
+          uv lock --upgrade
+          uv sync --all-extras
+          uv run --no-sync python scripts/sdk_versions.py > versions-after.json
+          cat versions-after.json
+
+      - name: labkit offline tests
+        id: tests
+        continue-on-error: true
+        run: uv run --no-sync pytest -q
+
+      # Each lab replays the recording in its fixtures/ folder. A lab with no recording
+      # fails this step, and run_labs.py names it in the job summary.
+      - name: Replay pass (no key; replies from the recordings)
+        id: replay
+        continue-on-error: true
+        run: uv run --no-sync python scripts/run_labs.py --solution --mode replay --results .lab-results.jsonl
+
+      - name: Decide whether to run the live pass
+        id: when
+        run: |
+          if [ "$HAS_KEY" = "true" ] && { [ "$LIVE_DAILY" = "true" ] || [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; }; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "live=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Live pass
+        id: live
+        if: steps.when.outputs.live == 'true'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LAB_CLEANUP: "1"
+        run: uv run --no-sync python scripts/run_labs.py --solution --mode live --results .lab-results-live.jsonl
+
+      - name: Quick references verified in the last 30 days
+        id: quickrefs
+        continue-on-error: true
+        run: python3 scripts/check_quickrefs.py
+
+      - name: Open or update the issue on failure
+        if: steps.tests.outcome == 'failure' || steps.replay.outcome == 'failure' || steps.live.outcome == 'failure' || steps.quickrefs.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS_FAILED: ${{ steps.tests.outcome == 'failure' }}
+        run: |
+          flags=""
+          if [ "$TESTS_FAILED" = "true" ]; then flags="--tests-failed"; fi
+          python3 scripts/nightly_report.py $flags \
+            --before versions-before.json --after versions-after.json \
+            --results .lab-results.jsonl --results-live .lab-results-live.jsonl > issue.md
+          python3 scripts/check_quickrefs.py >> issue.md || true
+          if [ ! -s issue.md ]; then
+            echo "A step failed but no checkpoint failed; see the run log." > issue.md
+          fi
+          printf '\nRun log: %s\n' "$RUN_URL" >> issue.md
+          title="Nightly freshness run is failing"
+          gh label create nightly-freshness --color B60205 --description "Opened by the nightly run" 2>/dev/null || true
+          existing=$(gh issue list --label nightly-freshness --state open --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue.md
+          else
+            gh issue create --title "$title" --label nightly-freshness --body-file issue.md
+          fi
+
+      - name: Close the issue when the run is green
+        if: steps.tests.outcome != 'failure' && steps.replay.outcome != 'failure' && steps.live.outcome != 'failure' && steps.quickrefs.outcome != 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Nightly freshness run is failing"
+          existing=$(gh issue list --label nightly-freshness --state open --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "Green again: $RUN_URL"
+          fi
+
+      - name: Fail the job if any pass failed
+        if: steps.tests.outcome == 'failure' || steps.replay.outcome == 'failure' || steps.live.outcome == 'failure' || steps.quickrefs.outcome == 'failure'
+        run: exit 1

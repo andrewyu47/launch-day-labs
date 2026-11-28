@@ -1,0 +1,23 @@
+{
+  // For learners whose laptop will not install the labs: open this repository
+  // in a GitHub Codespace (or a local dev container) instead.
+  // Written, not yet tested in a Codespace.
+  "name": "launch-day-labs",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install --user uv==0.9.29 && uv sync --all-extras && uv run python -m labkit.doctor",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+  // Add ANTHROPIC_API_KEY as a Codespaces secret (Settings > Codespaces > Secrets),
+  // never in a file in this repository. Without it, run the labs with --replay.
+  "secrets": {
+    "ANTHROPIC_API_KEY": {
+      "description": "Your Claude API key, for the live labs. Leave empty to use --replay."
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

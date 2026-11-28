@@ -1,0 +1,437 @@
+{
+  "format": 1,
+  "kind": "agent-sdk",
+  "recorded_at": "2026-11-27T14:16:43Z",
+  "recorded_with": {
+    "anthropic": "2.14.0",
+    "mcp": "unknown",
+    "claude_agent_sdk": "0.2.189",
+    "model": "default"
+  },
+  "messages": [
+    {
+      "type": "system",
+      "subtype": "session_state_changed",
+      "state": "running",
+      "sdk_host_only": true,
+      "uuid": "313209ac-283d-484d-b6ed-47074f39909b",
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1"
+    },
+    {
+      "type": "system",
+      "subtype": "init",
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "model": "claude-opus-5-5",
+      "permissionMode": "dontAsk",
+      "claude_code_version": "2.1.332",
+      "tools": [
+        "mcp__shop__check_stock",
+        "mcp__shop__lookup_order"
+      ],
+      "mcp_servers": [
+        {
+          "name": "shop",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011ChTaK7m4S26zEivXe1Emj",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01Bde5fnTq3UVeKr38M6ziNQ",
+            "name": "mcp__shop__lookup_order",
+            "input": {
+              "order_id": "PK-1004"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1220,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "uuid": "589903f7-4605-4f23-aa7b-06b4a2321f9f",
+      "timestamp": "2026-11-27T14:16:39.088Z",
+      "request_id": "req_011ChTaK7g6Lc9zGxDURoZBS",
+      "wire_tool_inputs": {
+        "toolu_01Bde5fnTq3UVeKr38M6ziNQ": {
+          "order_id": "PK-1004"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01Bde5fnTq3UVeKr38M6ziNQ",
+          "display_name": "Lookup Order",
+          "server_display_name": "little-pika-shop",
+          "tool_name": "lookup_order"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01Bde5fnTq3UVeKr38M6ziNQ",
+            "type": "tool_result",
+            "content": "{\"result\":\"{\\\"order_id\\\": \\\"PK-1004\\\", \\\"customer_id\\\": \\\"C-200\\\", \\\"status\\\": \\\"processing\\\", \\\"ordered\\\": \\\"2026-11-19\\\", \\\"delivered\\\": null, \\\"items\\\": [{\\\"sku\\\": \\\"BOOT-HIKE-10\\\", \\\"qty\\\": 1, \\\"condition\\\": \\\"unused\\\", \\\"name\\\": \\\"Scree mid hiking boot, US 10\\\", \\\"price_usd\\\": 179.0}]}\"}"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "uuid": "1b702dda-d68f-4038-ae24-a91159d1d9c6",
+      "timestamp": "2026-11-27T14:16:39.114Z",
+      "tool_use_result": {
+        "content": "{\"result\":\"{\\\"order_id\\\": \\\"PK-1004\\\", \\\"customer_id\\\": \\\"C-200\\\", \\\"status\\\": \\\"processing\\\", \\\"ordered\\\": \\\"2026-11-19\\\", \\\"delivered\\\": null, \\\"items\\\": [{\\\"sku\\\": \\\"BOOT-HIKE-10\\\", \\\"qty\\\": 1, \\\"condition\\\": \\\"unused\\\", \\\"name\\\": \\\"Scree mid hiking boot, US 10\\\", \\\"price_usd\\\": 179.0}]}\"}",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "little-pika-shop",
+            "version": ""
+          }
+        },
+        "structuredContent": {
+          "result": "{\"order_id\": \"PK-1004\", \"customer_id\": \"C-200\", \"status\": \"processing\", \"ordered\": \"2026-11-19\", \"delivered\": null, \"items\": [{\"sku\": \"BOOT-HIKE-10\", \"qty\": 1, \"condition\": \"unused\", \"name\": \"Scree mid hiking boot, US 10\", \"price_usd\": 179.0}]}"
+        }
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01Bde5fnTq3UVeKr38M6ziNQ",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "rule"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011ChTaKBG9KpeYsFLsG616b",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_0177iJnGmxvntXSs3Sa9Grvc",
+            "name": "mcp__shop__check_stock",
+            "input": {
+              "sku": "BOOT-HIKE-10"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 263,
+          "cache_read_input_tokens": 1220,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 263,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "uuid": "26b33e96-6764-433e-a119-2652402d916d",
+      "timestamp": "2026-11-27T14:16:40.131Z",
+      "request_id": "req_011ChTaKBBRsrkw5ZxvCnW8q",
+      "wire_tool_inputs": {
+        "toolu_0177iJnGmxvntXSs3Sa9Grvc": {
+          "sku": "BOOT-HIKE-10"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_0177iJnGmxvntXSs3Sa9Grvc",
+          "display_name": "Check Stock",
+          "server_display_name": "little-pika-shop",
+          "tool_name": "check_stock"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_0177iJnGmxvntXSs3Sa9Grvc",
+            "type": "tool_result",
+            "content": "{\"result\":\"{\\\"sku\\\": \\\"BOOT-HIKE-10\\\", \\\"name\\\": \\\"Scree mid hiking boot, US 10\\\", \\\"in_stock\\\": 0, \\\"restock_date\\\": \\\"2026-11-28\\\"}\"}"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "uuid": "82e434e0-0603-40e1-84b0-965a34f23545",
+      "timestamp": "2026-11-27T14:16:40.143Z",
+      "tool_use_result": {
+        "content": "{\"result\":\"{\\\"sku\\\": \\\"BOOT-HIKE-10\\\", \\\"name\\\": \\\"Scree mid hiking boot, US 10\\\", \\\"in_stock\\\": 0, \\\"restock_date\\\": \\\"2026-11-28\\\"}\"}",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "little-pika-shop",
+            "version": ""
+          }
+        },
+        "structuredContent": {
+          "result": "{\"sku\": \"BOOT-HIKE-10\", \"name\": \"Scree mid hiking boot, US 10\", \"in_stock\": 0, \"restock_date\": \"2026-11-28\"}"
+        }
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_0177iJnGmxvntXSs3Sa9Grvc",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "rule"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011ChTaKFLDrajJrdZnixDot",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your order PK-1004 (Scree mid hiking boot, US 10) hasn't shipped yet and is still processing. Those boots are out of stock right now, and we expect them back tomorrow, November 28, 2026."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 182,
+          "cache_read_input_tokens": 1483,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 182,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 74,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "uuid": "c3261e8f-34dc-4a17-b30d-907a9c33af2c",
+      "timestamp": "2026-11-27T14:16:41.264Z",
+      "request_id": "req_011ChTaKFEktVd4m8N1gbCnr"
+    },
+    {
+      "duration_api_ms": 3968,
+      "stop_reason": "end_turn",
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1",
+      "total_cost_usd": 0.0072035,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 445,
+        "cache_read_input_tokens": 3923,
+        "output_tokens": 202,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 445
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 74,
+            "cache_read_input_tokens": 1483,
+            "cache_creation_input_tokens": 182,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 182,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1194,
+          "outputTokens": 21,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001299,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 202,
+          "cacheReadInputTokens": 3923,
+          "cacheCreationInputTokens": 445,
+          "webSearchRequests": 0,
+          "costUSD": 0.0070736,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 445,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 3,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "Your order PK-1004 (Scree mid hiking boot, US 10) hasn't shipped yet and is still processing. Those boots are out of stock right now, and we expect them back tomorrow, November 28, 2026.",
+      "ttft_ms": 844,
+      "type": "result",
+      "duration_ms": 3040,
+      "uuid": "c1378ff7-44c3-4250-b325-33a6986a53ec",
+      "ttft_stream_ms": 648,
+      "time_to_request_ms": 25,
+      "first_content_frame_ms": 648,
+      "queued_turn_count": 0,
+      "result_index": 0,
+      "model_usage_since_last_result": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1194,
+          "outputTokens": 21,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001299,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 202,
+          "cacheReadInputTokens": 3923,
+          "cacheCreationInputTokens": 445,
+          "webSearchRequests": 0,
+          "costUSD": 0.0070736,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 445,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "type": "system",
+      "subtype": "session_state_changed",
+      "state": "idle",
+      "sdk_host_only": true,
+      "uuid": "a84c8566-15f3-446c-b4b8-d7a95352c1cf",
+      "session_id": "1ba90481-5c1d-4ce9-9525-ef1ba27e94a1"
+    }
+  ]
+}

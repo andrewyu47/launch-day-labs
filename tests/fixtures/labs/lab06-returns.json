@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "recorded_at": "hand-written",
+  "recorded_with": {
+    "note": "Hand-written test data in the documented Messages API and Skills API response shapes. Not a recording: nothing here came from the live API."
+  },
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, this is Rosa. On order PK-1001 I'd like to return the tent and the stove. Can I?"
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "container": {
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "latest"
+              }
+            ]
+          },
+          "tools": [
+            {
+              "type": "code_execution_20250825",
+              "name": "code_execution"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_01HandWrittenLab06Returns1"
+        },
+        "body": {
+          "id": "msg_01HandWrittenLab06Returns1",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "hand-written-signature-not-from-the-api"
+            },
+            {
+              "type": "text",
+              "text": "I'll check both items with the returns procedure."
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01HandWrittenLab06Read",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cat /skills/little-pika-returns/SKILL.md"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01HandWrittenLab06Read",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "---\nname: little-pika-returns\ndescription: \"Decide whether a Little Pika Gear Co. order item can be returned, and draft the reply to the customer. Use when a customer asks to return, refund, or exchange something they bought.\"\n---\n\n# Little Pika Gear Co. returns\n\nPika return procedure v1.\n\n1. For each item the customer names, run `python3 scripts/check_return.py <order_id> <sku>` from this folder. If you do not have the SKU, run the script with only the order id. It prints one line for every item on the order, with its name.\n2. Do not decide eligibility yourself; use the script's output.\n3. Reply in two or three sentences: what can be returned, what cannot and why, and the next step (a prepaid label by email within one business day).\n\nFor the policy wording, see POLICY.md.\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01HandWrittenLab06Tent",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cd /skills/little-pika-returns && python3 scripts/check_return.py PK-1001 TENT-2P-FERN"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01HandWrittenLab06Tent",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "{\"order_id\": \"PK-1001\", \"sku\": \"TENT-2P-FERN\", \"name\": \"Fernbrook 2-person tent\", \"eligible\": true, \"reasons\": []}\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            }
+          ],
+          "container": {
+            "id": "container_01HandWrittenLab06Returns",
+            "expires_at": "2026-11-27T19:00:00Z",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "skver_01HandWrittenLab06Test"
+              }
+            ]
+          },
+          "stop_reason": "pause_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 3150,
+            "output_tokens": 240,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "max_tokens": 16000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi, this is Rosa. On order PK-1001 I'd like to return the tent and the stove. Can I?"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "signature": "hand-written-signature-not-from-the-api",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "text": "I'll check both items with the returns procedure.",
+                  "type": "text"
+                },
+                {
+                  "id": "srvtoolu_01HandWrittenLab06Read",
+                  "input": {
+                    "command": "cat /skills/little-pika-returns/SKILL.md"
+                  },
+                  "name": "bash_code_execution",
+                  "type": "server_tool_use"
+                },
+                {
+                  "content": {
+                    "content": [],
+                    "return_code": 0,
+                    "stderr": "",
+                    "stdout": "---\nname: little-pika-returns\ndescription: \"Decide whether a Little Pika Gear Co. order item can be returned, and draft the reply to the customer. Use when a customer asks to return, refund, or exchange something they bought.\"\n---\n\n# Little Pika Gear Co. returns\n\nPika return procedure v1.\n\n1. For each item the customer names, run `python3 scripts/check_return.py <order_id> <sku>` from this folder. If you do not have the SKU, run the script with only the order id. It prints one line for every item on the order, with its name.\n2. Do not decide eligibility yourself; use the script's output.\n3. Reply in two or three sentences: what can be returned, what cannot and why, and the next step (a prepaid label by email within one business day).\n\nFor the policy wording, see POLICY.md.\n",
+                    "type": "bash_code_execution_result"
+                  },
+                  "tool_use_id": "srvtoolu_01HandWrittenLab06Read",
+                  "type": "bash_code_execution_tool_result"
+                },
+                {
+                  "id": "srvtoolu_01HandWrittenLab06Tent",
+                  "input": {
+                    "command": "cd /skills/little-pika-returns && python3 scripts/check_return.py PK-1001 TENT-2P-FERN"
+                  },
+                  "name": "bash_code_execution",
+                  "type": "server_tool_use"
+                },
+                {
+                  "content": {
+                    "content": [],
+                    "return_code": 0,
+                    "stderr": "",
+                    "stdout": "{\"order_id\": \"PK-1001\", \"sku\": \"TENT-2P-FERN\", \"name\": \"Fernbrook 2-person tent\", \"eligible\": true, \"reasons\": []}\n",
+                    "type": "bash_code_execution_result"
+                  },
+                  "tool_use_id": "srvtoolu_01HandWrittenLab06Tent",
+                  "type": "bash_code_execution_tool_result"
+                }
+              ]
+            }
+          ],
+          "model": "claude-opus-5-5",
+          "container": {
+            "id": "container_01HandWrittenLab06Returns",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "latest"
+              }
+            ]
+          },
+          "tools": [
+            {
+              "type": "code_execution_20250825",
+              "name": "code_execution"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_handwritten_01HandWrittenLab06Returns2"
+        },
+        "body": {
+          "id": "msg_01HandWrittenLab06Returns2",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "content": [
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01HandWrittenLab06Stove",
+              "name": "bash_code_execution",
+              "input": {
+                "command": "cd /skills/little-pika-returns && python3 scripts/check_return.py PK-1001 STOVE-CAN-MINI"
+              }
+            },
+            {
+              "type": "bash_code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01HandWrittenLab06Stove",
+              "content": {
+                "type": "bash_code_execution_result",
+                "stdout": "{\"order_id\": \"PK-1001\", \"sku\": \"STOVE-CAN-MINI\", \"name\": \"Ember mini canister stove\", \"eligible\": false, \"reasons\": [\"item condition is used\"]}\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": []
+              }
+            },
+            {
+              "type": "text",
+              "text": "Rosa, the Fernbrook 2-person tent can come back: it is unused and inside the 30-day window. The Ember mini canister stove cannot, because it has been used. We will email you a prepaid return label for the tent within one business day."
+            }
+          ],
+          "container": {
+            "id": "container_01HandWrittenLab06Returns",
+            "expires_at": "2026-11-27T19:00:00Z",
+            "skills": [
+              {
+                "type": "custom",
+                "skill_id": "skill_01HandWrittenLab06Test",
+                "version": "skver_01HandWrittenLab06Test"
+              }
+            ]
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 4480,
+            "output_tokens": 120,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}
