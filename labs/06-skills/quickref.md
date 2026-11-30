@@ -8,7 +8,7 @@
 No. Each attached skill adds only its name and description, about 100 tokens, and Claude opens the rest when a question needs it. Caveat: at most 20 skills attach to one request, and what Claude does open counts as input.
 
 **"Where does the skill's code run?"**
-In the code execution container on Anthropic's side. Claude runs the script with bash, and only the script's output enters its context, never the code. Caveat: the container has no network and installs no packages, so the script needs the standard library and data it is handed.
+In the code execution container on Anthropic's side. Claude runs the script with bash, and only its output enters Claude's context, never the code. Caveat: the container has no network and installs no packages, so the script needs the standard library and data it is handed.
 
 **"Who can see our skills, and how long is data kept?"**
 Custom skills are visible to the whole workspace, and container data is retained up to 30 days. Caveat: Skills and code execution are not eligible for zero data retention.
@@ -27,7 +27,7 @@ Custom skills are visible to the whole workspace, and container data is retained
 | Google Cloud | Yes, Anthropic managed only | Out of beta | None |
 | Microsoft Foundry | Yes, hosted on Anthropic only | Out of beta | None |
 
-Skills need the code execution tool (`code_execution_20250825`), which the docs list on the same four platforms with no beta header. The Bedrock row comes from the documentation; nothing on this page has run against a live AWS account.
+Skills need the code execution tool (`code_execution_20250825`), which the docs list on the same four platforms with no beta header. The Bedrock row comes from the documentation and hasn't been tested against a live AWS account.
 
 * Verified on 2026-11-27 against https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 * Verified on 2026-11-27 against https://platform.claude.com/docs/en/build-with-claude/skills-guide

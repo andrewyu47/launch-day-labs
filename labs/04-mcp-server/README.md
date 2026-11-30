@@ -18,24 +18,24 @@ Little Pika Gear Co. and all of its data are invented for these labs.
 
 ## Time
 
-30 minutes solo, 35 in a room. Both are estimates until the pilot.
+30 minutes solo, 35 in a room.
 
 The async code is provided. You will not write any, apart from one `await` in TODO 3.
 
 ## You will need
 
-* The repo, synced once with `uv sync`. The `mcp` package is part of that install, so this lab needs no extra.
-* Nothing else for steps 1 to 4. They never call the Claude API, so they need no key or recording: the server runs on your machine.
-* For steps 5 and 6, and for a run of `solution.py`, a key in `.env`, or the `--replay` flag. They call the Claude API. In the live run of 2026-11-27, one pass of this lab's checks used 2,672 input tokens and 230 output tokens, which is about $0.02 at list prices. The token counts are that one run's, and the dollar figure is an estimate.
-* **Read-and-run track.** If your Python is rusty, make the prediction and run `uv run python labs/04-mcp-server/solution.py` instead of doing the TODOs. Then do "Now break it" and "Say it to a customer" with everyone else. This is a full way to do the lab, and `check.py --solution` shows you the reveal.
+* The repo, synced once with `uv sync`. That install includes the `mcp` package.
+* Nothing else for steps 1 to 4. The server runs on your machine and nothing calls the Claude API.
+* For steps 5 and 6, and for `solution.py`, a key in `.env` or the `--replay` flag. One pass of the checks used 2,672 input tokens and 230 output tokens, about $0.02.
+* **Read-and-run track.** If your Python is rusty, make the prediction and run `uv run python labs/04-mcp-server/solution.py` instead of doing the TODOs. Then join everyone for "Now break it" and "Say it to a customer". `check.py --solution` shows you the reveal.
 
 **Replay.** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
 
-With `--replay`, steps 5 and 6 answer from this lab's recording, `fixtures/lab04.json`, with no key and no network. The replies were recorded on 2026-11-27. Your MCP server is never replayed: it runs for real in every mode.
+With `--replay`, steps 5 and 6 answer from this lab's recording, `fixtures/lab04.json`, recorded on 2026-11-27. Your MCP server is never replayed: it runs for real in every mode.
 
 ## From the last lab
 
-From lab 02: the loop and both tools carry over unchanged, and only the place the tools live is new.
+From lab 02: the same loop and the same two tools. Only where the tools live is new.
 
 ## Steps
 
@@ -49,7 +49,7 @@ Set `PREDICTION` in `starter.py` if you have not yet. Then run:
 uv run python labs/04-mcp-server/peek_server.py
 ```
 
-It connects a client to the finished server, `shop_server.py`, inside one process. The client lists the server's tools and calls `check_stock`, with no model and no key involved. Each description and `input_schema` comes from a function's docstring and type hints.
+It connects a client to the finished server, `shop_server.py`, in one process. The client lists the tools and calls `check_stock`, with no model and no key. Each description and `input_schema` comes from the function's docstring and type hints.
 
 <details>
 <summary>Expected output</summary>
@@ -72,7 +72,7 @@ It connects a client to the finished server, `shop_server.py`, inside one proces
 
 ### Step 2: TODO 1, in `my_server.py`
 
-Finish `check_stock()`: get the SKU's stock from the shop's data, the way `lookup_order()` just above it gets an order. Lab 05 uses the finished server, so you cannot break the next lab. Then run:
+Finish `check_stock()` so it gets the SKU's stock from the shop's data, the same way `lookup_order()` above it gets an order. Lab 05 uses the finished server, so you cannot break the next lab. Then run:
 
 ```
 uv run python labs/04-mcp-server/check.py --only 1
@@ -108,7 +108,7 @@ uv run python labs/04-mcp-server/check.py --only 2
 <details>
 <summary>Hint 1</summary>
 
-Return a dict with the keys from lab 02's `TOOLS` apart from `strict`: `name`, `description`, `input_schema`. Read each value from the attribute of `mcp_tool` with the same name. In mcp 2.x those names are snake_case, so it is `input_schema`, not `inputSchema`. Leave `strict` out: the server's schemas do not set `additionalProperties` to false, which strict needs.
+Return a dict with the keys from lab 02's `TOOLS` apart from `strict`: `name`, `description`, `input_schema`. Read each value from the attribute of `mcp_tool` with the same name. In mcp 2.x those names are snake_case, so it is `input_schema`, not `inputSchema`. Leave `strict` out. It needs `additionalProperties` set to false, and the server's schemas don't set it.
 
 </details>
 
@@ -177,7 +177,7 @@ The `[mcp]` lines come from your client; the `[server]` lines, on stderr, come f
 Order PK-1004 hasn't shipped yet and is still processing. It has one pair of Scree mid hiking boots in US 10, and they're out of stock right now. They're expected back on November 28, 2026.
 ```
 
-These lines are from the run recorded on 2026-11-27. `--replay` prints them again, with a `REPLAY:` line on stderr that gives that date. On a live run the last line is Claude's wording, so yours will differ, and the number of API calls can differ too.
+This is the recorded run, and `--replay` prints it again with a `REPLAY:` line on stderr. Live, Claude's wording will differ, and so may the number of API calls.
 
 </details>
 
@@ -243,7 +243,7 @@ NOT YET            [04.1] Your server answers without any model
     TODO 1: return the shop's stock for this SKU as a JSON string (in my_server.py; did you save the file?)
 ```
 
-The check connects a client to `my_server.py` inside its own process. `check_stock("BOOT-HIKE-10")` must parse to `in_stock` 0 and `restock_date` 2026-11-28, while an unknown SKU and `lookup_order("PK-9999")` must come back with `is_error` set. A server hides a crash from its clients, which see only `Error executing tool check_stock`, so the check then calls your function directly to name the real error.
+The check connects a client to `my_server.py` in its own process. `check_stock("BOOT-HIKE-10")` must parse to `in_stock` 0 and `restock_date` 2026-11-28. An unknown SKU and `lookup_order("PK-9999")` must come back with `is_error` set. When a tool crashes, the client sees only `Error executing tool check_stock`, so the check also calls your function directly to show the real error.
 
 </details>
 
@@ -298,7 +298,7 @@ It runs `answer()`, which starts your server as a subprocess and asks the questi
 CHECKPOINT PASSED  [04.4] Prediction check
 ```
 
-The check reads every request your program sent to the Claude API. In each body the string `mcp` appears zero times in any case, and the tools offered are exactly `lookup_order` and `check_stock`, with no `mcp_servers` key or `mcp_toolset` tool. Your program also made one MCP call for each `tool_use` block Claude sent, and at least one in all. The count skips the random strings the API itself issued (thinking signatures and ids), where three letters can line up by chance.
+The check reads every request your program sent to the Claude API. No body contains `mcp` in any case, and the only tools offered are `lookup_order` and `check_stock`. There is no `mcp_servers` key and no `mcp_toolset` tool. Your program made one MCP call per `tool_use` block, and at least one overall. The count skips random strings the API issued, such as thinking signatures and ids, where those three letters can turn up by chance.
 
 </details>
 
@@ -321,7 +321,7 @@ The `tool_result` your program sent for `lookup_order` holds `"status": "process
 
 ## Now break it
 
-Two minutes. In `my_server.py`, rename the function `check_stock` to `stock_level`: the name after `def`, nothing else. Write one line: what tool names will Claude's request carry now? Then run the starter:
+Two minutes. In `my_server.py`, rename the function `check_stock` to `stock_level`. Change only the name after `def`. Write down which tool names Claude's request will carry now, then run the starter:
 
 ```
 uv run python labs/04-mcp-server/starter.py
@@ -330,7 +330,7 @@ uv run python labs/04-mcp-server/starter.py
 <details>
 <summary>What happens</summary>
 
-The `[mcp] tools:` line now reads `lookup_order, stock_level`, and that list is what your request offered Claude. The tool list comes from the server at run time, and the model just sees names. With a key, expect Claude to ask for `stock_level` and give the same answer; this edit has not been run live. In replay, the replies were recorded before your edit, so they still ask for `check_stock`, and your server answers `Unknown tool: check_stock`. The replayed answer still names the 28th only because it was recorded too.
+The `[mcp] tools:` line now reads `lookup_order, stock_level`, and that is the list your request offered Claude. The server supplies the tool list at run time, and the model only sees names. With a key, expect Claude to ask for `stock_level` and give the same answer (this edit hasn't been run live). In replay, the recorded replies predate your edit, so they still ask for `check_stock` and your server answers `Unknown tool: check_stock`. The replayed answer still names the 28th because it is recorded too.
 
 </details>
 
@@ -342,7 +342,7 @@ Two minutes, in pairs. The customer asks: "Do we need MCP to use tools?" One of 
 
 ## If it fails
 
-The rows for this lab come first. The shared rows for setup, keys, and network follow.
+This lab's rows come first, then the shared ones.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -362,7 +362,7 @@ The rows for this lab come first. The shared rows for setup, keys, and network f
 
 ### Setup, keys, and network
 
-These rows are shared by every lab. They are [section 2.6 of the series spec](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these), reproduced here.
+Every lab has these rows. They come from [section 2.6 of the series spec](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these).
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -390,14 +390,14 @@ These rows are shared by every lab. They are [section 2.6 of the series spec](..
 
 ## What you can do now
 
-You can put tools behind an MCP server once and reach them from your own code or from any MCP host, Claude Code included. "MCP is a feature of the model" is not how it works: your program spoke MCP, and the model saw two plain tools. So when a customer asks whether they need MCP, you can say what it buys them: one tool server that many apps can share.
+You can put tools behind an MCP server once and reach them from your own code or from any MCP host, including Claude Code. MCP is not a feature of the model. Your program spoke MCP, and the model saw two plain tools. When a customer asks whether they need MCP, tell them what it buys: one tool server that many apps can share.
 
 ## Precisely speaking
 
-> With the MCP connector (beta), the Messages API itself can act as the MCP client for a remote server. On the Claude API the request carries an `mcp_servers` entry and a matching `mcp_toolset` in `tools`, under the beta header `mcp-client-2026-09-15`. The connector supports tool calls only, and the server must be publicly reachable over HTTP, so a local stdio server like this one cannot be connected. That moves the client into Anthropic's API, not into the model: the model still never speaks MCP. An MCP server can also offer resources and prompts; this lab uses only its tools.
+> With the MCP connector (beta), the Messages API itself can act as the MCP client for a remote server. On the Claude API the request carries an `mcp_servers` entry and a matching `mcp_toolset` in `tools`, under the beta header `mcp-client-2026-09-15`. The connector supports tool calls only, and the server must be publicly reachable over HTTP, so a local stdio server like this one cannot be connected. That moves the client into Anthropic's API, not into the model. The model still never speaks MCP. An MCP server can also offer resources and prompts; this lab uses only its tools.
 
 ## Go further
 
 Serve the same file over Streamable HTTP. Change the last line of `my_server.py` to `mcp.run(transport="streamable-http", port=8765)`, and start it in a second terminal with `uv run python labs/04-mcp-server/my_server.py`. In `answer()`, change `Client(server)` to `Client("http://127.0.0.1:8765/mcp")`, then run the starter with a key. Then read the [MCP connector page](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) and write down what you would need to let Anthropic's API be the client instead.
 
-This task has not been run for this sheet. The address comes from the installed mcp 2.3.0 source, where `run(transport="streamable-http")` serves `http://127.0.0.1:<port>/mcp`.
+This task hasn't been run. The address comes from the installed mcp 2.3.0 source, where `run(transport="streamable-http")` serves `http://127.0.0.1:<port>/mcp`.

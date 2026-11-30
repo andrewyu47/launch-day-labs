@@ -12,7 +12,7 @@ You send the question and both tool definitions in one call. What comes back fro
 
 Set `PREDICTION` at the top of `starter.py` to your letter and save. `check.py` will not run until you do.
 
-Little Pika Gear Co. is a made-up shop, and all of its data is invented for these labs.
+Little Pika Gear Co. and its data are invented.
 
 ## The question this lab settles
 
@@ -20,15 +20,15 @@ Where does a tool run?
 
 ## Time
 
-30 minutes solo, 35 in a room. Both are estimates until a pilot measures them.
+30 minutes solo, 35 in a room.
 
 ## You will need
 
 * A machine that passes `uv run python -m labkit.doctor` (lab 00).
-* An API key in `.env`, or the `--replay` flag. In the live run of 2026-11-27, one pass of this lab's checks used 3,309 input tokens and 317 output tokens, which is about $0.02 at list prices. The token counts are that one run's, and the dollar figure is an estimate.
+* An API key in `.env`, or the `--replay` flag. One pass of the checks used 3,309 input tokens and 317 output tokens in the recorded run, about $0.02.
 * `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
-* Replay answers from the two recordings in `labs/02-first-tool/fixtures/`, made on 2026-11-27, with no key and no network. Checkpoints 1 and 3 make no API call, so they need no key and no recording.
-* Python rusty? Take the read-and-run track: make the prediction, run `uv run python labs/02-first-tool/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs. It is a full way to do this lab.
+* Replay answers from the two recordings in `labs/02-first-tool/fixtures/`, made on 2026-11-27, with no network. Checkpoints 1 and 3 make no API call, so they need neither a key nor a recording.
+* Rusty on Python? Take the read-and-run track. Make the prediction, run `uv run python labs/02-first-tool/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs.
 
 ## From the last lab
 
@@ -36,7 +36,7 @@ From lab 01: the message list you build and resend, and appending `response.cont
 
 ## Steps
 
-Run every command from the repository root. The commands are the same in bash and PowerShell, and every one also takes `--replay`.
+Run every command from the repository root. They work as written in bash and PowerShell, and each one takes `--replay`.
 
 ### Step 1: read the tools
 
@@ -44,7 +44,7 @@ Open `labs/02-first-tool/starter.py` and read `TOOLS`. In each description, find
 
 ### Step 2: TODO 1 in `run_tool()`
 
-Run one of your two tools by name, here in your code, and wrap what it returned in a result dict. A tool name you never defined becomes an error result, not an exception. Then run checkpoint 1. It makes no API call, so it needs no key:
+Run one of your two tools by name, in your own code, and wrap what it returns in a result dict. A tool name you never defined becomes an error result, not an exception. Then run checkpoint 1. It makes no API call, so you don't need a key.
 
 ```
 uv run python labs/02-first-tool/check.py --only 1
@@ -53,7 +53,7 @@ uv run python labs/02-first-tool/check.py --only 1
 <details>
 <summary>Hint 1</summary>
 
-Keep a dict from tool name to function, `{"lookup_order": lookup_order, "check_stock": check_stock}`, and call the function with `**tool_input` so each argument arrives by name. For a name that is not in the dict, set the content to `json.dumps({"error": "..."})` and say which tools exist. `json.loads(content)` turns the text back into a dict, so `"error" in json.loads(content)` gives you `is_error`. Return `{"type": "tool_result", "content": ..., "is_error": ...}`.
+Keep a dict from tool name to function, `{"lookup_order": lookup_order, "check_stock": check_stock}`, and call the function with `**tool_input` so each argument arrives by name. For a name that isn't in the dict, set the content to `json.dumps({"error": "..."})` and say which tools exist. `json.loads(content)` turns the text back into a dict, so `"error" in json.loads(content)` gives you `is_error`. Return `{"type": "tool_result", "content": ..., "is_error": ...}`.
 
 </details>
 
@@ -82,7 +82,7 @@ Make one call that sends the question and offers Claude both tools. Then run you
 uv run python labs/02-first-tool/starter.py
 ```
 
-Read the `stop_reason` line and the `content blocks` line it prints. Claude decides on each request whether to think first, so the block types may or may not start with `thinking`, as in lab 01. The run then stops at TODO 2b. Now run the prediction check:
+Read the `stop_reason` and `content blocks` lines it prints. As in lab 01, the block types may or may not start with `thinking`. The run then stops at TODO 2b. Now run the prediction check.
 
 ```
 uv run python labs/02-first-tool/check.py --only 2
@@ -91,7 +91,7 @@ uv run python labs/02-first-tool/check.py --only 2
 <details>
 <summary>Hint 1</summary>
 
-`client.messages.create(model=..., max_tokens=..., system=..., tools=..., messages=[...])`: the call from lab 01, plus `tools=TOOLS`. The message list holds one user message whose content is `question`. Leave out `tool_choice`, because this model rejects a forced tool.
+It's the call from lab 01 plus `tools=TOOLS`, so `client.messages.create(model=..., max_tokens=..., system=..., tools=..., messages=[...])`. The message list holds one user message whose content is `question`. Leave out `tool_choice`, because this model rejects a forced tool.
 
 </details>
 
@@ -114,7 +114,7 @@ Replace the TODO comment and the `raise` line with this, and keep the `return` b
 
 ### Step 4: TODO 2b in `next_messages()`
 
-Run every tool Claude asked for, and build the message list for the next call. Then run checkpoint 3. It makes no API call: it feeds a ready-made response, with a thinking block and two tool requests, through your function.
+Run every tool Claude asked for, and build the message list for the next call. Then run checkpoint 3. It makes no API call. Instead it feeds a ready-made response, with a thinking block and two tool requests, through your function.
 
 ```
 uv run python labs/02-first-tool/check.py --only 3
@@ -149,9 +149,9 @@ Replace the TODO comment and the `raise` line with:
 
 ### Step 5: TODO 2c in `answer()`
 
-Write the loop. In plain words: Ask Claude. If it is done, return the text. If it asked for tools, run them and add the results. Ask again. Stop after six tries.
+Write the loop. Ask Claude. If it's done, return the text. If it asked for tools, run them, add the results, and ask again. Stop after six tries.
 
-Then run your file and watch for `[your code]` lines between the `[api]` lines:
+Then run your file and watch for `[your code]` lines between the `[api]` lines.
 
 ```
 uv run python labs/02-first-tool/starter.py
@@ -201,11 +201,11 @@ uv run python labs/02-first-tool/check.py
 
 ## Checkpoints
 
-A checkpoint prints `CHECKPOINT PASSED`, `NOT YET` (a TODO is still open, and the next line names it), or `CHECKPOINT FAILED` (the next line says what is wrong). Run each one before you open its expected output.
+A checkpoint prints `CHECKPOINT PASSED`, `NOT YET` (the next line names the open TODO), or `CHECKPOINT FAILED` (the next line says what's wrong). Run each one before you open its expected output.
 
 ### Checkpoint 1: Errors go back to Claude, not up your stack
 
-No API call. It calls your `run_tool()` with an order that does not exist and with a tool nobody defined, then with a real order.
+No API call. It calls your `run_tool()` with an order that doesn't exist, then a tool nobody defined, then a real order.
 
 ```
 uv run python labs/02-first-tool/check.py --only 1
@@ -223,7 +223,7 @@ Lab 02: 1 of 1 checkpoints passed.
 
 ### Checkpoint 2: Prediction check
 
-It runs `first_call()` once, then compares your prediction with what came back and with what your code ran.
+It runs `first_call()` once, then checks your prediction against what came back and what your code ran.
 
 ```
 uv run python labs/02-first-tool/check.py --only 2
@@ -239,13 +239,13 @@ CHECKPOINT PASSED  [02.2] Prediction check
 Lab 02: 1 of 1 checkpoints passed.
 ```
 
-The first call came back with a request for `lookup_order` and stopped. `CALLS` was still empty: nothing had looked anything up. Before you go on, guess how many API calls the whole answer will take. Checkpoint 4 prints the count.
+The first call came back with a request for `lookup_order` and stopped. `CALLS` was still empty, because nothing had looked anything up. Before you go on, guess how many API calls the whole answer will take. Checkpoint 4 prints the count.
 
 </details>
 
 ### Checkpoint 3: One message holds every result
 
-No API call. It feeds a ready-made response with a thinking block and two tool requests through your `next_messages()` and reads the list you return: the assistant turn unchanged, then one user message with one `tool_result` per request, each carrying its request's id and string content.
+No API call. It feeds a ready-made response with a thinking block and two tool requests through your `next_messages()`. The list you return should hold the assistant turn unchanged, then one user message with a `tool_result` for each request. Each result carries its request's id and string content.
 
 ```
 uv run python labs/02-first-tool/check.py --only 3
@@ -265,13 +265,13 @@ Lab 02: 1 of 1 checkpoints passed.
 
 ### Checkpoint 4: The answer uses what your code returned
 
-It runs `answer()` with a fresh client and reads the `tool_result` your code sent for `lookup_order`. The last call must end with `end_turn` within six calls, and the answer must give the restock day, 28. A note about the wording never fails it.
+It runs `answer()` with a fresh client and reads the `tool_result` your code sent for `lookup_order`. The loop has to reach `end_turn` within six calls, and the answer has to give the restock day, 28. Wording alone never fails it.
 
 ### Checkpoint 5: Request hygiene
 
-It reads every request your code sent: the model id, no sampling parameters, no forced tool, the same tools in every request, and a `tool_result` for every `tool_use`, first thing in the next message.
+It reads every request your code sent. It looks for the model id, no sampling parameters, no forced tool, the same tools every time, and a `tool_result` for every `tool_use` at the start of the next message.
 
-Checkpoints 4 and 5 run with the rest:
+Checkpoints 4 and 5 run with the rest.
 
 ```
 uv run python labs/02-first-tool/check.py
@@ -280,7 +280,7 @@ uv run python labs/02-first-tool/check.py
 <details>
 <summary>Expected output</summary>
 
-This is what the run recorded on 2026-11-27 printed, apart from the first line and the `You predicted` line, which are shown as your starter prints them. `--replay` prints the same, with `replay mode` in the first line. On a live run of your own, Claude's wording and the number of calls can differ; the checks assert on what your code sent and returned, not on wording.
+This is the recorded run, which `--replay` prints too (with `replay mode` in the first line). On your own live run, Claude's wording and the number of calls can differ. The checks look at what your code sent and returned, not at wording.
 
 ```
 Lab 02: checking starter.py in live mode (model claude-opus-5-5)
@@ -326,24 +326,24 @@ Two minutes. In `lookup_order()` in your file (`starter.py`, or `solution.py` on
     order["status"] = "delivered"
 ```
 
-Predict in one line what Claude will say about PK-1004 now. Then run your file (`solution.py` on the read-and-run track):
+Predict in one line what Claude will say about PK-1004 now. Then run your file (`solution.py` on the read-and-run track).
 
 ```
 uv run python labs/02-first-tool/starter.py
 ```
 
-With `--replay` the replies are the recorded ones, so the answer cannot change. Run `uv run python labs/02-first-tool/check.py --only 4 --replay` instead (add `--solution` on the read-and-run track) and read why checkpoint 4 fails.
+Replay always returns the recorded replies, so the answer can't change there. Run `uv run python labs/02-first-tool/check.py --only 4 --replay` instead (add `--solution` on the read-and-run track) and read why checkpoint 4 fails.
 
 <details>
 <summary>What happened</summary>
 
-On a live run, expect Claude to say PK-1004 was delivered: it knows only what your code returned. This edit has not been run live, so that is the expected result, not an observed one. In replay, checkpoint 4 fails with `the tool_result your code sent for lookup_order says status 'delivered'`, and a note says your requests differ from the recorded ones. Delete the line when you are done.
+Live, Claude should say PK-1004 was delivered, because it knows only what your code returned. This edit hasn't been run live yet. In replay, checkpoint 4 fails with `the tool_result your code sent for lookup_order says status 'delivered'`, and a note says your requests differ from the recorded ones. Delete the line when you're done.
 
 </details>
 
 ## Say it to a customer
 
-Two minutes, in pairs. The customer asks: "Can Claude get into our order database?" One partner answers aloud. Then compare the answer with the first question in [`quickref.md`](quickref.md).
+Two minutes, in pairs. The customer asks: "Can Claude get into our order database?" One partner answers out loud. Then compare with the first question in [`quickref.md`](quickref.md).
 
 ## If it fails
 
@@ -351,7 +351,7 @@ Two minutes, in pairs. The customer asks: "Can Claude get into our order databas
 | --- | --- | --- |
 | `run_tool('lookup_order', {'order_id': 'PK-9999'}) raised AttributeError: 'dict' object has no attribute 'strip'` (observed offline, checkpoint 1) | `tool_input` was passed as one argument | Unpack it: `tools[name](**tool_input)` |
 | `run_tool('refund_everything', {}) raised KeyError: 'refund_everything'` (observed offline, checkpoint 1) | No case for a tool name you never defined | Return an error result with `is_error` True that names the tools you have |
-| `AttributeError: 'ThinkingBlock' object has no attribute 'text'` in checkpoint 4 (observed offline, from the hand-written test data. In the run recorded on 2026-11-27 the final reply also starts with a thinking block) | The loop reads `response.content[0].text`, and the final reply starts with a thinking block | Join the text blocks by type, as in Hint 2 of step 5 |
+| `AttributeError: 'ThinkingBlock' object has no attribute 'text'` in checkpoint 4 (observed offline with hand-written test data; the recorded final reply starts with one too) | The loop reads `response.content[0].text`, and the final reply starts with a thinking block | Join the text blocks by type, as in Hint 2 of step 5 |
 | 400 that names `tool_use` ids without `tool_result` blocks after them *(expected, not yet observed; checkpoint 3 catches the cause offline)* | Results sent in separate messages, one missing, or text placed before them | One user message, one `tool_result` per `tool_use`, results first |
 | 400 that a `tool_use` id is unknown *(expected, not yet observed; checkpoint 3 catches the cause offline)* | Assistant turn appended as text, so the `tool_use` block was dropped | Append `response.content` unchanged |
 | 400 `tool_choice: type "tool" and "any" are not supported for this model.` (quoted from the docs; not yet captured; checkpoint 5 catches the cause in replay) | Forced tool choice | Remove `tool_choice`; name the tool in the prompt |
@@ -360,7 +360,7 @@ Two minutes, in pairs. The customer asks: "Can Claude get into our order databas
 | Loop never ends | No `max_turns` guard | Keep the guard; print each `stop_reason` |
 | Claude answers without calling a tool | The description does not say when to call it, or the question has no order id | Keep the "Call this when..." sentence |
 
-The rows below are the shared rows from section 2.6 of the series spec ([`LAB_SPEC.md`](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these)), reproduced here.
+These rows are the same in every lab ([`LAB_SPEC.md`, section 2.6](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these)).
 
 ### Setup, keys, and network
 
@@ -390,14 +390,14 @@ The rows below are the shared rows from section 2.6 of the series spec ([`LAB_SP
 
 ## What you can do now
 
-You can define a tool and run the loop. "The model runs the tool" is not what happens for tools you define. Claude asks for a lookup and your code runs it, so the model sees only what your code returns. That is the answer a customer's security team wants.
+You can define a tool and run the loop. For tools you define, the model doesn't run anything. Claude asks for a lookup, your code runs it, and the model sees only what your code returns. That's the answer a customer's security team wants to hear.
 
 ## Precisely speaking
 
-> **Precisely speaking.** Server tools, such as web search, web fetch and code execution, run on Anthropic's infrastructure without your code. That is still not the model running code: the tool runs on Anthropic's side, and Claude reads its result. Lab 06 uses code execution.
+> **Precisely speaking.** Server tools like web search, web fetch and code execution run on Anthropic's infrastructure, with no code of yours involved. That still isn't the model running code. The tool runs on Anthropic's side, and Claude reads its result. Lab 06 uses code execution.
 
 ## Go further
 
-Rewrite `answer()` with the SDK's tool runner: decorate the two functions with `@beta_tool` (`from anthropic import beta_tool`) and call `client.beta.messages.tool_runner(...).until_done()`. The decorator turns each docstring into the tool's description, so give each function a docstring that says when to call it. Compare the line count. The runner keeps the conversation in a message thread by default, so its later requests carry only the new messages. Pass `thread=False` to see the same full-history requests your loop sends. Message threads are a beta feature that is not ZDR eligible, and they are not on Amazon Bedrock or on Google Cloud when Google manages it; pass `thread=False` there. Go further tasks need a key. Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
+Rewrite `answer()` with the SDK's tool runner. Decorate the two functions with `@beta_tool` (`from anthropic import beta_tool`) and call `client.beta.messages.tool_runner(...).until_done()`. The decorator turns each docstring into the tool's description, so give each function a docstring that says when to call it. Compare the line count. By default the runner keeps the conversation in a message thread, so its later requests carry only the new messages. Pass `thread=False` to see the same full-history requests your loop sends. Message threads are a beta that isn't ZDR eligible, and they aren't on Amazon Bedrock, or on Google Cloud when Google manages it. Pass `thread=False` there. You need a key for this. Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
 
 What this page says about Amazon Bedrock is written from the documentation and has not been run against a live account.

@@ -16,23 +16,23 @@ How much of a skill does Claude see, and when?
 
 ## Time
 
-30 minutes solo, 35 in a room. Both are estimates until a pilot measures them.
+30 minutes solo, 35 in a room.
 
 ## You will need
 
 * A machine that passes lab 00: `uv run python -m labkit.doctor`.
 * A Claude API key in `.env`, in an organization where Skills and code execution are allowed.
-* About $0.08 at list prices for one pass, plus container time inside the free monthly hours. Uploading a skill is free. The dollar figure is an estimate, computed from the 16,336 input tokens and 650 output tokens that the lab's two questions used in the live run of 2026-11-27.
-* **Read-and-run track.** If your Python is rusty, make the prediction, run `uv run python labs/06-skills/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs. This is a full way to do the lab.
+* About $0.08 for one pass, plus container time inside the free monthly hours. Uploading a skill is free. The lab's two questions used 16,336 input tokens and 650 output tokens.
+* **Read-and-run track.** If your Python is rusty, make the prediction, run `uv run python labs/06-skills/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs.
 * **Replay.** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
-* **No key?** Add `--replay`. It answers from the three recordings in this lab's `fixtures/` folder, made on 2026-11-27: the upload and the lab's two questions. Replay uploads nothing, so it leaves nothing to delete.
-* This lab does not run on Amazon Bedrock. Skills and code execution are not available there, so with `LAB_PROVIDER=bedrock` the lab stops with a message before it uploads anything. The Bedrock facts on this page come from the documentation; nothing here has been run against a live AWS account.
+* **No key?** Add `--replay`. It answers from the three recordings in `fixtures/`, made on 2026-11-27: the upload and the two questions. Replay uploads nothing, so there is nothing to delete.
+* This lab does not run on Amazon Bedrock, where Skills and code execution aren't available. With `LAB_PROVIDER=bedrock` the lab stops with a message before it uploads anything.
 
-Little Pika Gear Co. is a fictional shop. The shop and all of its data are invented for these labs.
+Little Pika Gear Co. and all of its data are invented for these labs.
 
 ## From the last lab
 
-From lab 05: the idea that the platform runs work for you; here it runs in a container on Anthropic's side.
+From lab 05: the platform runs work for you. Here it runs in a container on Anthropic's side.
 
 ## Steps
 
@@ -57,7 +57,7 @@ The `data/` folder is a lab shortcut. The container has no network, so the skill
 
 ### 2. TODO 1: the description, in `little-pika-returns/SKILL.md`
 
-Write the `description:` line: what the skill does and when Claude should use it. Save `SKILL.md`, then run:
+Write the `description:` line. Say what the skill does and when Claude should use it. Save `SKILL.md`, then run:
 
 ```
 uv run python labs/06-skills/check.py --only 1
@@ -97,13 +97,13 @@ Lab 06: 1 of 1 checkpoints passed.
 
 ### 3. TODO 2: the request, in `ask_with_skill()` in `starter.py`
 
-Make the Messages request that attaches the skill and offers the code execution tool. The loop around it is written for you: it resends when Claude pauses a long server-side turn (`pause_turn`), and it collects what Claude ran in the container. Save, then run:
+Make the Messages request that attaches the skill and offers the code execution tool. The loop around it is already written. It resends when Claude pauses a long server-side turn (`pause_turn`) and collects what Claude ran in the container. Save, then run:
 
 ```
 uv run python labs/06-skills/starter.py
 ```
 
-It uploads the folder and asks Rosa's return question with the skill attached. Then it asks an off-topic question with the same skill attached. Each command Claude ran in the container prints as a `[container]` line. Server-side steps take time, so a quiet terminal is normal. The recordings of 2026-11-27 carry timestamps: in that run the reply to the return question was saved about 12 seconds after the skill was created, and the reply to the off-topic question about 3 seconds after that. Allow a minute or more on a run of your own. That allowance is an estimate, not a measurement.
+It uploads the folder and asks Rosa's return question with the skill attached, then asks an off-topic question with the same skill. Each command Claude runs in the container prints as a `[container]` line. Server-side steps take time, so a quiet terminal is normal. In the recorded run, the return answer arrived about 12 seconds after the skill was created, and the off-topic answer about 3 seconds after that. Allow a minute or more on your own run. That allowance is an estimate, not a measurement.
 
 In a room, add a label to your upload so the facilitator can tell the room's skills apart: bash `export LAB_LEARNER=yourname`, PowerShell `$env:LAB_LEARNER="yourname"`.
 
@@ -134,7 +134,7 @@ Replace the `raise NotImplementedError(...)` line, inside the `for` loop, with:
 <details>
 <summary>Expected output</summary>
 
-This is what `--replay` prints from the run recorded on 2026-11-27, with the ids shortened. The two `Server-side steps` lines come from your code, not from the recording, and their wording is newer than that run. On a live run your ids and Claude's wording will differ, and so can the commands it chooses.
+This is what `--replay` prints, with the ids shortened. The two `Server-side steps` lines come from your code, not the recording. Live, your ids and Claude's wording will differ, and it may pick other commands.
 
 ```
 [skills] uploaded little-pika-returns as skill_01... (version skver_01...)
@@ -207,7 +207,7 @@ uv run python labs/06-skills/check.py --only 2
 CHECKPOINT PASSED  [06.2] Prediction check
 ```
 
-The command after "opened SKILL.md with" is whatever Claude ran, so yours may differ. In the run recorded on 2026-11-27 it was `view`; on another run it can be `cat`. The check looks for the line `Pika return procedure v1`, which appears only in the body of `SKILL.md`, in every Messages request your code built. The upload request does hold it, because it carries the whole folder, but it goes to `/v1/skills`, not `/v1/messages`, so the check leaves it out. After a `pause_turn`, the resent assistant turn can hold it too, since that turn is Claude's own output, including what `cat SKILL.md` printed; the check leaves assistant turns out as well.
+The command after "opened SKILL.md with" is whatever Claude ran. In the recorded run it was `view`, and another run may use `cat`. The check searches every Messages request your code built for `Pika return procedure v1`, a line that appears only in the body of `SKILL.md`. It skips the upload request, which carries the whole folder but goes to `/v1/skills`, not `/v1/messages`. It also skips assistant turns resent after a `pause_turn`, since those are Claude's own output and can include what `cat SKILL.md` printed.
 
 </details>
 
@@ -252,12 +252,12 @@ Two minutes. Ask the off-topic question on its own:
 uv run python labs/06-skills/starter.py --question "Do you sell gift cards?"
 ```
 
-Before you run it, write one line: will Claude open `SKILL.md` for this question? Then run it and read the `[container]` lines.
+Before you run it, write down whether Claude will open `SKILL.md` for this question. Then run it and read the `[container]` lines.
 
 <details>
 <summary>What to look for</summary>
 
-`[container] (no commands)`, or at least no command that touches `SKILL.md`. The run recorded on 2026-11-27 printed `[container] (no commands)`. The skill was attached to this request too, and Claude still had the name and description in front of it. It left the rest closed because the question was not about returns.
+`[container] (no commands)`, or at least no command that touches `SKILL.md`. The recorded run printed `[container] (no commands)`. The skill was attached to this request too, so Claude had its name and description. It left the rest closed because the question wasn't about returns.
 
 </details>
 
@@ -315,11 +315,11 @@ These rows are shared by every lab ([LAB_SPEC.md, section 2.6](../../LAB_SPEC.md
 
 ## What you can do now
 
-You can write the one line of a skill that is always in front of the model, its description, and you can show where the rest of it runs. A skill is not a long prompt on the API: after one upload, a request carries only the skill's id, and Claude sees about 100 tokens of name and description until a question needs the rest, which it opens in the code execution container. So you can explain why twenty attached skills cost about 2,000 tokens of metadata instead of twenty long prompts.
+You can write the one line of a skill that is always in front of the model, its description, and show where the rest of it runs. A skill is not a long prompt on the API. After one upload, a request carries only the skill's id. Claude sees about 100 tokens of name and description until a question needs the rest, and then opens it in the code execution container. That's why twenty attached skills cost about 2,000 tokens of metadata instead of twenty long prompts.
 
 ## Precisely speaking
 
-> At most 20 skills attach to one request. Custom skills are visible to the whole workspace, not to one user or one conversation. Container data is retained up to 30 days, and neither Skills nor code execution is eligible for zero data retention. In Claude Code and the Agent SDK a skill is a folder on disk instead of an upload, and API uploads do not sync there. The figure of about 100 tokens per skill is the documentation's; this lab has not measured it. In the run recorded on 2026-11-27, the off-topic request, with the skill attached and nothing opened, reported 3,610 input tokens in all, and the return question reported 12,726. Those totals also cover the code execution tool and, for the return question, what Claude opened and ran, so they do not show the skill's share.
+> At most 20 skills attach to one request. Custom skills are visible to the whole workspace, not to one user or one conversation. Container data is retained up to 30 days, and neither Skills nor code execution is eligible for zero data retention. In Claude Code and the Agent SDK a skill is a folder on disk instead of an upload, and API uploads do not sync there. The figure of about 100 tokens per skill comes from the documentation, not from this lab. In the recorded run, the off-topic request, with the skill attached and nothing opened, reported 3,610 input tokens in all, and the return question reported 12,726. Those totals include the code execution tool and, for the return question, what Claude opened and ran, so they don't isolate the skill's share.
 
 ## Go further
 

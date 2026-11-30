@@ -10,7 +10,7 @@ In session 1, Sam tells the shop's assistant: "I wear US 10 wide in boots." Sess
 
 Set `PREDICTION` at the top of `starter.py` to your letter and save. `check.py` will not run until you do.
 
-Little Pika Gear Co. and all of its data are invented for these labs.
+Little Pika Gear Co. and its data are invented.
 
 ## The question this lab settles
 
@@ -18,25 +18,25 @@ Where does an assistant's memory come from?
 
 ## Time
 
-25 minutes solo, 30 in a room. Both are estimates until a pilot measures them.
+25 minutes solo, 30 in a room.
 
 ## You will need
 
 * A machine that passes lab 00 (`uv run python -m labkit.doctor`), with the repo synced (`uv sync`).
-* An API key in `.env` at the repo root, or the `--replay` flag. In the live run of 2026-11-27, running both sessions took nine API calls. They used 23,569 input tokens and 830 output tokens, which is about $0.11 at list prices. The counts are that one run's, and the dollar figure is an estimate. `check.py` runs both sessions each time.
+* An API key in `.env` at the repo root, or the `--replay` flag. Both sessions together took nine API calls in the recorded run, 23,569 input tokens and 830 output tokens, about $0.11. `check.py` runs both sessions every time.
 * Your editor, to open the memory file this lab creates.
-* **Read-and-run track.** If your Python is rusty, make the prediction, run `solution.py` instead of filling in the TODOs, then do "Now break it" and "Say it to a customer" with everyone else. That is a full way to do this lab.
+* **Read-and-run track.** Rusty on Python? Make the prediction and run `solution.py` instead of filling in the TODOs. Then do "Now break it" and "Say it to a customer" with everyone else.
 * **No key?** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05. Replay answers from the two recordings in `labs/03-memory/fixtures/`, one for each session, made on 2026-11-27.
 
 ## From the last lab
 
-From lab 02: the tool loop and the shop tools carry over unchanged, and this lab adds one more tool.
+From lab 02: the tool loop and the shop tools carry over unchanged. This lab adds one more tool.
 
 ## Steps
 
-Run every command from the repo root. The commands are the same in bash, zsh, Git Bash, PowerShell, and cmd, and each one also takes `--replay`.
+Run every command from the repo root. They work as written in bash, zsh, Git Bash, PowerShell, and cmd, and each one takes `--replay`.
 
-1. **Start clean.** You set `PREDICTION` above. Delete any memory an earlier run left behind:
+1. **Start clean.** With `PREDICTION` set, delete any memory an earlier run left behind.
 
    ```
    uv run python labs/03-memory/starter.py --reset
@@ -48,11 +48,11 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
    There is no memory folder yet (labs/03-memory/memories), so there is nothing to delete.
    ```
 
-   If an earlier run left one, it says `Deleted the memory folder labs/03-memory/memories. The next session starts with no memory.` instead.
+   If there is one, it says `Deleted the memory folder labs/03-memory/memories. The next session starts with no memory.` instead.
 
    </details>
 
-2. **TODO 1, in `memory_for()` in `starter.py`.** Give each customer a folder of their own. Your code replaces the TODO comment and the `raise` line under it. Then run checkpoint 1. It makes no API call, so it needs no key:
+2. **TODO 1, in `memory_for()` in `starter.py`.** Give each customer their own folder. Your code replaces the TODO comment and the `raise` line under it. Then run checkpoint 1. It makes no API call, so you don't need a key.
 
    ```
    uv run python labs/03-memory/check.py --only 1
@@ -72,7 +72,7 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
 
    </details>
 
-3. **TODO 2, in `run_tool()` in `starter.py`.** Hand Claude's memory commands to the customer's handler, and send every error back to Claude as a result instead of letting it end the run. Your code goes inside `if name == "memory":`, in place of the TODO comment and its `raise` line. Then run checkpoint 2, also offline:
+3. **TODO 2, in `run_tool()` in `starter.py`.** Pass Claude's memory commands to the customer's handler. Send every error back to Claude as a result instead of letting it end the run. Your code goes inside `if name == "memory":`, in place of the TODO comment and its `raise` line. Then run checkpoint 2, which is also offline.
 
    ```
    uv run python labs/03-memory/check.py --only 2
@@ -80,7 +80,7 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
 
    <details><summary>Hint 1</summary>
 
-   `memory.call(tool_input)` runs one command (`view`, `create`, `str_replace`, `insert`, `delete`, or `rename`) and returns a string. Put it inside `try:` and catch `Exception`. The handler raises `ToolError` for a path outside `/memories` or a file that is not there, and an input with a missing field can raise `AttributeError` or `NotImplementedError` instead, because `call()` builds the command without checking it. Return the same dict the shop tools below your TODO return: `{"type": "tool_result", "content": ..., "is_error": ...}`.
+   `memory.call(tool_input)` runs one command (`view`, `create`, `str_replace`, `insert`, `delete`, or `rename`) and returns a string. Put it inside `try:` and catch `Exception`. The handler raises `ToolError` for a path outside `/memories` or a missing file. An input with a missing field can raise `AttributeError` or `NotImplementedError` instead, because `call()` doesn't check the command it builds. Return the same dict the shop tools below your TODO return, `{"type": "tool_result", "content": ..., "is_error": ...}`.
 
    </details>
 
@@ -112,11 +112,11 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
    Memory files: labs/03-memory/memories/C-200/memories/customers/C-200.md
    ```
 
-   These lines are from the run recorded on 2026-11-27, and `--replay` prints them again. On a live run Claude picks the file name and the words, so yours will differ.
+   This is the recorded run, and `--replay` prints it again. Live, Claude picks the file name and the words, so yours will differ.
 
    </details>
 
-5. **Run session 2.** It is a new process, so nothing from session 1 is left in Python either.
+5. **Run session 2.** It's a new process, so nothing from session 1 is left in Python either.
 
    ```
    uv run python labs/03-memory/starter.py session2
@@ -138,11 +138,11 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
    Hi Sam! Yes, the Scree mid hiking boot in your size, US 10 wide (SKU BOOT-HIKE-10W, $179), is in stock, and we have 3 pairs left. If you order, we'll send your updates by text like you prefer.
    ```
 
-   These lines are from the run recorded on 2026-11-27, with the file's heading described instead of quoted. In that run Claude also added a line to the memory file before it answered, which is the `str_replace` line. Claude may take a different path to the answer on your run. Checkpoint 4 says when that matters.
+   This is the recorded run, with the file's heading described instead of quoted. The `str_replace` line is Claude adding a line to the memory file before it answered. Your run may take a different path to the answer. Checkpoint 4 says when that matters.
 
    </details>
 
-6. **Run every checkpoint.** `check.py` deletes the memory folder first, so it runs both sessions from a clean start.
+6. **Run every checkpoint.** `check.py` deletes the memory folder first, so both sessions start clean.
 
    ```
    uv run python labs/03-memory/check.py
@@ -150,7 +150,7 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
 
 ## Checkpoints
 
-Each expected output below shows what `check.py` prints for your starter. The file name in them, `customers/C-200.md`, is the one Claude chose in the run recorded on 2026-11-27, so it is what `--replay` shows. On a live run Claude picks its own.
+Each expected output below is what `check.py` prints for your starter. The file name `customers/C-200.md` is the one Claude chose in the recording, so `--replay` shows it. Live, Claude picks its own.
 
 ### 1. One folder per customer
 
@@ -207,7 +207,7 @@ CHECKPOINT PASSED  [03.3] Prediction check
 Lab 03: 1 of 1 checkpoints passed.
 ```
 
-What it checked, in the requests your code really sent: every request in both sessions offered the memory tool; in session 1, Claude asked to create or edit a file under `/memories`, and that file now has text in it on your disk; session 2's first request held exactly one message; and a `tool_result` your code sent in session 2, answering a memory `view`, holds the first line of that file.
+It reads the requests your code actually sent. Every request in both sessions offered the memory tool. In session 1, Claude asked to create or edit a file under `/memories`, and that file now has text in it on your disk. Session 2's first request held exactly one message. And in session 2, a `tool_result` your code sent in answer to a memory `view` holds the first line of that file.
 
 </details>
 
@@ -225,9 +225,9 @@ CHECKPOINT PASSED  [03.4] It used the memory to answer
 Lab 03: 1 of 1 checkpoints passed.
 ```
 
-It checks that in session 2 your code ran `check_stock` for `BOOT-HIKE-10W`, the wide boot, and sent back `"in_stock": 3`. If the line ends with `(wording differs: ...)`, the checkpoint still passed: those notes are about wording Claude is free to vary. The path to that call (memory, then `find_products`, then `check_stock`) is Claude's choice, so a live run can miss it now and then; run `check.py` again. It passed in the one live run of 2026-11-27. How often it passes over many runs has not been measured yet.
+It checks that in session 2 your code ran `check_stock` for `BOOT-HIKE-10W`, the wide boot, and sent back `"in_stock": 3`. If the line ends with `(wording differs: ...)`, it still passed. Claude is free to vary its wording. The path to that call (memory, then `find_products`, then `check_stock`) is Claude's choice, so a live run can miss it now and then. If it does, run `check.py` again. It passed in the recorded run, and nobody has measured the pass rate over many runs yet.
 
-The full run, `uv run python labs/03-memory/check.py`, prints all four:
+The full run, `uv run python labs/03-memory/check.py`, prints all four.
 
 ```
 Lab 03: checking starter.py in live mode (model claude-opus-5-5)
@@ -245,7 +245,7 @@ Lab 03: 4 of 4 checkpoints passed.
 
 ## Now break it
 
-Two minutes. Open the memory file, change `US 10 wide` to `US 9 narrow`, and save. Write one line: what will session 2 do now? Then run it:
+Two minutes. Open the memory file, change `US 10 wide` to `US 9 narrow`, and save. Write one line saying what session 2 will do now. Then run it.
 
 ```
 uv run python labs/03-memory/starter.py session2
@@ -253,13 +253,13 @@ uv run python labs/03-memory/starter.py session2
 
 <details><summary>What happens</summary>
 
-The lines under `your code sent back:` now say `US 9 narrow`, because the file is the memory and your code sends whatever it holds. In a live run, expect Claude to look for a size 9 narrow, which the shop does not carry. With `--replay` the replies are recorded, so Claude's answer cannot change; the lines your code sent back still show your edit. To undo it, change the file back, or run `starter.py --reset` and then session 1 again.
+The lines under `your code sent back:` now say `US 9 narrow`, because the file is the memory and your code sends whatever it holds. Live, Claude should look for a size 9 narrow, which the shop doesn't carry. In replay Claude's answer can't change, but the lines your code sent back still show your edit. To undo it, change the file back, or run `starter.py --reset` and then session 1 again.
 
 </details>
 
 ## Say it to a customer
 
-Two minutes, in pairs. The customer asks: "Where does the assistant's memory of my customers live?" One partner answers aloud. Then compare the answer with the first question in [`quickref.md`](quickref.md).
+Two minutes, in pairs. The customer asks: "Where does the assistant's memory of my customers live?" One partner answers out loud. Then compare with the first question in [`quickref.md`](quickref.md).
 
 ## If it fails
 
@@ -268,7 +268,7 @@ Two minutes, in pairs. The customer asks: "Where does the assistant's memory of 
 | Session 2 does not know the size *(expected, not yet observed)* | The memory tool is missing from session 2's `tools`, or session 2 uses a different folder | Keep the same `TOOLS` and the same `memory_for(customer_id)` in both sessions. Checkpoint 3 checks both, in replay too |
 | Another customer's preferences show up *(expected, not yet observed)* | Every customer shares one `base_path` | One folder per customer: `MEMORY_ROOT / customer_id`. Checkpoint 1 checks it |
 | The run ends with a traceback whose last line starts `anthropic.lib.tools._beta_functions.ToolError:`, for example `File /memories/customers/C-200.md already exists` or `Path must start with /memories, got: ...` (both observed offline, anthropic 2.14.0; the file name is the recording's) | `run_tool()` lets the handler's exception escape | Catch `Exception` and return its message with `is_error` set to `True`, so Claude can read it and try again. Checkpoint 2 checks it |
-| Session 1 prints `your code sent back an error: ToolError: File /memories/customers/C-200.md already exists` (observed offline, in replay of the recording; a live run has its own file name) | You ran session 1 before, and its file is still there. Memory persists, as designed | Nothing is broken: in a live run Claude can read or edit the file instead. To start clean, run `uv run python labs/03-memory/starter.py --reset` |
+| Session 1 prints `your code sent back an error: ToolError: File /memories/customers/C-200.md already exists` (observed offline, in replay of the recording; a live run has its own file name) | You ran session 1 before, and its file is still there. Memory persists, as designed | Nothing is broken. In a live run Claude can read or edit the file instead. To start clean, run `uv run python labs/03-memory/starter.py --reset` |
 | Old preferences from yesterday's run | Memory persisted, as designed | `uv run python labs/03-memory/starter.py --reset` |
 | Someone types real personal data into a prompt | Whatever Claude saves lands on your disk as plain text | Use the invented customers. The memory tool docs say: "Claude usually refuses to write sensitive information to memory files. For stronger guarantees, add validation that strips sensitive data before your handler writes the file." |
 | Claude writes several cluttered files *(expected, not yet observed)* | Model behavior | Add the docs' optional line to `SYSTEM`: "Note: when editing your memory folder, always try to keep its content up-to-date, coherent and organized. You can rename or delete files that are no longer relevant. Do not create new files unless necessary." |
@@ -304,12 +304,12 @@ These rows are the same on every lab sheet ([LAB_SPEC.md, section 2.6](../../LAB
 
 ## What you can do now
 
-You can give an assistant memory that survives a new session and choose where it is stored. "Memory lives inside the model" is not how this works: Claude asks your code for files, and your code decides where they live. You can answer a customer's first question about it: "Where does my data live?"
+You can give an assistant memory that survives a new session, and you choose where it's stored. "Memory lives inside the model" isn't how this works. Claude asks your code for files, and your code decides where they live. So you can answer the first thing a customer asks about it, "Where does my data live?"
 
 ## Precisely speaking
 
-> The API adds memory instructions to the prompt when the memory tool is present, which is how Claude knows to look; the contents still come only from your code. In the docs' words, a later conversation continues from the same memory when it sends the same `tools` entry and your handler serves the same store. Managed Agents memory stores are hosted by Anthropic and mounted as files for the agent, so there the storage is not yours, though the agent still reads them as files through tools. The helper class has Beta in its name because it lives in the SDK's beta namespace; the memory tool itself needs no beta header.
+> The API adds memory instructions to the prompt when the memory tool is present, which is how Claude knows to look. The contents still come only from your code. Per the docs, a later conversation picks up the same memory when it sends the same `tools` entry and your handler serves the same store. Managed Agents memory stores are hosted by Anthropic and mounted as files for the agent. There the storage isn't yours, though the agent still reads it as files through tools. The helper class has Beta in its name because it lives in the SDK's beta namespace. The memory tool itself needs no beta header.
 
 ## Go further
 
-This needs a key, because replay does not cover Go further tasks. Replace `BetaLocalFilesystemMemoryTool` with your own subclass of `BetaAbstractMemoryTool` (from `anthropic.tools`) that keeps each customer's memory as rows in a SQLite file. Define all six methods, `view`, `create`, `str_replace`, `insert`, `delete`, and `rename`: all six are abstract, so a subclass with fewer cannot be created. Write `view`, `create`, and `str_replace` for real, and make the other three raise an error until you need them; your `run_tool()` already sends that error back to Claude as a result. Checkpoint 1 expects a `BetaLocalFilesystemMemoryTool`, so try this in a copy of `solution.py`.
+You need a key for this. Replace `BetaLocalFilesystemMemoryTool` with your own subclass of `BetaAbstractMemoryTool` (from `anthropic.tools`) that keeps each customer's memory as rows in a SQLite file. All six methods (`view`, `create`, `str_replace`, `insert`, `delete`, and `rename`) are abstract, so you have to define every one or the subclass can't be created. Write `view`, `create`, and `str_replace` for real, and make the other three raise an error for now. Your `run_tool()` already sends that error back to Claude as a result. Checkpoint 1 expects a `BetaLocalFilesystemMemoryTool`, so try this in a copy of `solution.py`.

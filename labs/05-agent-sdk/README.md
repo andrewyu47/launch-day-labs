@@ -18,20 +18,20 @@ Little Pika Gear Co. and all of its data are invented for these labs.
 
 ## Time
 
-25 minutes solo, 30 in a room. Both are estimates until the pilot.
+25 minutes solo, 30 in a room.
 
 The async code is provided. You fill in two settings in `build_options()` and one short function, `tool_uses()`.
 
 ## You will need
 
-* The Agent SDK, installed once with `uv sync --extra agent`. The package bundles a Claude Code binary and adds about 370 MB, so run it before the session. A plain `uv sync` later removes it again, so keep using `uv sync --extra agent`.
-* Nothing else for steps 1 and 2. Checkpoint 1 reads your settings and never starts the agent, so it needs no key or recording.
-* For steps 3 and 4, and for a run of `solution.py`, a key in `.env`, or the `--replay` flag. The agent runs Claude Code, which reads the key from its environment, and labkit copies the key from `.env` into the environment when a lab starts. If you are signed in to Claude Code on this machine, the agent can run on that login when no key is set, so set the key to bill where you expect. In the live run of 2026-11-27, one run of this lab cost about $0.01 by Claude Code's own estimate.
-* **Read-and-run track.** If your Python is rusty, make the prediction and run `uv run python labs/05-agent-sdk/solution.py` instead of doing the TODOs. Then do "Now break it" and "Say it to a customer" with everyone else. This is a full way to do the lab, and `check.py --solution` shows you the reveal.
+* The Agent SDK, installed once with `uv sync --extra agent`. It bundles a Claude Code binary and adds about 370 MB, so install it before the session. A plain `uv sync` removes it again, so keep using `uv sync --extra agent`.
+* Nothing else for steps 1 and 2. Checkpoint 1 reads your settings and never starts the agent.
+* For steps 3 and 4, and for `solution.py`, a key in `.env` or the `--replay` flag. labkit copies the key from `.env` into the environment, where Claude Code reads it. If you are signed in to Claude Code and no key is set, the agent can run on that login instead, so set the key to bill where you expect. One run cost about $0.01 by Claude Code's own estimate.
+* **Read-and-run track.** If your Python is rusty, make the prediction and run `uv run python labs/05-agent-sdk/solution.py` instead of doing the TODOs. Then join everyone for "Now break it" and "Say it to a customer". `check.py --solution` shows you the reveal.
 
 **Replay.** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
 
-With `--replay`, steps 3 and 4 answer from this lab's recording, `fixtures/lab05.json`, with no key and no network. It was recorded on 2026-11-27. Replay feeds the messages Claude Code sent during that run through the SDK's own parser. It never starts Claude Code or your MCP server, so the half of checkpoint 3 that needs them is skipped.
+With `--replay`, steps 3 and 4 answer from this lab's recording, `fixtures/lab05.json`, recorded on 2026-11-27. Replay feeds the messages Claude Code sent in that run through the SDK's own parser. It never starts Claude Code or your MCP server, so it skips the live-only half of checkpoint 3. That half needs a key.
 
 ## From the last lab
 
@@ -43,11 +43,11 @@ Run every command from the repo root. The commands are the same in bash, zsh, Gi
 
 ### Step 1: Read `build_options()`
 
-Set `PREDICTION` in `starter.py` if you have not yet. Then read `build_options()` in `starter.py`, with the comment on each field it provides. Two of them keep your own setup away from the agent. `setting_sources=[]` keeps your settings files and CLAUDE.md out. `strict_mcp_config=True` keeps your other MCP servers out.
+Set `PREDICTION` in `starter.py` if you have not yet. Then read `build_options()` in `starter.py`, including the comment on each field. Two fields keep your own setup away from the agent. `setting_sources=[]` keeps your settings files and CLAUDE.md out. `strict_mcp_config=True` keeps your other MCP servers out.
 
 ### Step 2: TODO 1 and TODO 2, in `starter.py`
 
-In `build_options()`, replace each `raise` line with the value its TODO describes: the shop's MCP server as `mcp_servers` (TODO 1), and the tools the agent may call without asking as `allowed_tools` (TODO 2). Then run:
+In `build_options()`, replace each `raise` line with the value its TODO asks for. TODO 1 is the shop's MCP server, as `mcp_servers`. TODO 2 is the tools the agent may call without asking, as `allowed_tools`. Then run:
 
 ```
 uv run python labs/05-agent-sdk/check.py --only 1
@@ -101,7 +101,7 @@ This step needs a key or `--replay`.
 uv run python labs/05-agent-sdk/starter.py
 ```
 
-Each line that starts with `[agent]` is one message the SDK handed to your code, printed as it arrives. Read the last two `[agent]` lines: how the run ended, and what it used. The first run is slower while Claude Code starts and connects to your MCP server. After the answer, the run stops at TODO 3, your next step.
+Each `[agent]` line is one message the SDK handed your code, printed as it arrives. The last two show how the run ended and what it used. The first run is slower while Claude Code starts and connects to your MCP server. After the answer, the run stops at TODO 3, your next step.
 
 <details>
 <summary>Expected output</summary>
@@ -119,13 +119,13 @@ Your order PK-1004 hasn't shipped yet. It's still processing, and you placed it 
 NOT YET: TODO 3: in tool_uses(), return the name of every ToolUseBlock, in order (in starter.py; did you save the file?)
 ```
 
-This is what the run recorded on 2026-11-27 printed, followed by the line your starter adds while TODO 3 is open. That `NOT YET` line goes to stderr. A run of your own prints its own token counts and cost, and Claude words the answer its own way. It can also take a different number of turns. Most of the input sits in the two cache fields, because Claude Code caches its prompt. The word `tomorrow` in the answer dates from the day of the recording, and nothing your code sent held that date ("Precisely speaking" has more). If the first line lists more tools than your two, that is fine: the checks look only for yours. In replay, each `tool_result` line says `(from the recording)`.
+This is the recorded run, plus the `NOT YET` line your starter prints to stderr while TODO 3 is open. Your own run prints its own tokens and cost, Claude words the answer differently, and the number of turns can change. Most of the input sits in the two cache fields because Claude Code caches its prompt. The answer says `tomorrow` because of the recording date, though nothing your code sent held a date (see "Precisely speaking"). If the first line lists more tools than your two, that's fine. The checks look only for yours. In replay, each `tool_result` line says `(from the recording)`.
 
 </details>
 
 ### Step 4: TODO 3, in `starter.py`
 
-Finish `tool_uses()`: return the name of every tool the agent called, in the order it called them. Then run every checkpoint:
+Finish `tool_uses()` so it returns the name of every tool the agent called, in order. Then run every checkpoint:
 
 ```
 uv run python labs/05-agent-sdk/check.py
@@ -136,7 +136,7 @@ Checkpoint 2 is the reveal.
 <details>
 <summary>Hint 1</summary>
 
-`messages` is the list `run_agent()` returned. Keep the messages that are an `AssistantMessage`. Each one has `.content`, a list of blocks. Keep the blocks that are a `ToolUseBlock`, and collect each one's `.name`. Test both with `isinstance()`. A message can hold a `ThinkingBlock` or a `TextBlock` instead, so do not assume where a tool call sits.
+`messages` is the list `run_agent()` returned. Keep the messages that are an `AssistantMessage`. Each one has `.content`, a list of blocks. Keep the blocks that are a `ToolUseBlock`, and collect each one's `.name`. Test both with `isinstance()`. A message can hold a `ThinkingBlock` or a `TextBlock` instead, so don't assume where a tool call sits.
 
 </details>
 
@@ -239,13 +239,13 @@ After the `[agent]` lines of the run:
 CHECKPOINT PASSED  [05.3] The agent finished and answered
 ```
 
-The last message is a `ResultMessage` with `subtype` `"success"` and `is_error` False. Its `result` names the 28th and `num_turns` is at most 8. `tool_uses()` returns the name of every tool call in the stream, in order, and the order lookup comes before the stock check. A live run also checks the half that replay cannot: the init message lists both `mcp__shop__` tools, and `permission_denials` is empty. In replay that half prints `skipped in replay: needs the live Claude Code runtime`, and the rest still runs.
+The last message is a `ResultMessage` with `subtype` `"success"` and `is_error` False. Its `result` names the 28th and `num_turns` is at most 8. `tool_uses()` returns the name of every tool call in the stream, in order, and the order lookup comes before the stock check. A live run also checks what replay can't: the init message lists both `mcp__shop__` tools, and `permission_denials` is empty. In replay that half prints `skipped in replay: needs the live Claude Code runtime`, and the rest still runs.
 
 </details>
 
 ## Now break it
 
-Two minutes. In `build_options()`, remove `"mcp__shop__check_stock"` from `allowed_tools`. Write one line: what will the agent do when it needs the stock? Then run the starter with a key:
+Two minutes. In `build_options()`, remove `"mcp__shop__check_stock"` from `allowed_tools`. Write down what the agent will do when it needs the stock. Then run the starter with a key:
 
 ```
 uv run python labs/05-agent-sdk/starter.py
@@ -254,9 +254,9 @@ uv run python labs/05-agent-sdk/starter.py
 <details>
 <summary>What happens</summary>
 
-Expected from the permissions docs, and not yet seen in a live run of this lab: the agent still has the tool, because `allowed_tools` approves tools and does not hide them. Claude asks for `mcp__shop__check_stock`, and `dontAsk` turns the permission prompt into a denial. The `tool_result` line comes back with `is_error=True`, and the run ends with an `[agent] permission denied: mcp__shop__check_stock` line, read from `permission_denials` in the result. The agent asked, and `dontAsk` denied it. Claude then answers without the stock.
+This comes from the permissions docs. It hasn't been seen in a live run of this lab yet. The agent still has the tool, because `allowed_tools` approves tools and doesn't hide them. Claude asks for `mcp__shop__check_stock`, and `dontAsk` turns the permission prompt into a denial. The `tool_result` line comes back with `is_error=True`, and the run ends with an `[agent] permission denied: mcp__shop__check_stock` line, read from `permission_denials` in the result. Claude then answers without the stock.
 
-Without a key, run `uv run python labs/05-agent-sdk/check.py --only 1` instead. Replay cannot show a denial, because Claude Code handles permissions, but checkpoint 1 catches the change offline:
+Without a key, run `uv run python labs/05-agent-sdk/check.py --only 1` instead. Replay can't show a denial, because Claude Code handles permissions, but checkpoint 1 catches the change offline:
 
 ```
 CHECKPOINT FAILED  [05.1] It can only touch your tools
@@ -265,7 +265,7 @@ CHECKPOINT FAILED  [05.1] It can only touch your tools
 
 </details>
 
-Put the name back when you are done. On the read-and-run track, make the same edit in `solution.py` and run it. Put the name back afterwards.
+Put the name back when you're done. On the read-and-run track, make the same edit in `solution.py`, run it, then undo it.
 
 ## Say it to a customer
 
@@ -273,7 +273,7 @@ Two minutes, in pairs. The customer asks: "Is the Agent SDK a different API?" On
 
 ## If it fails
 
-The rows for this lab come first. The shared rows for setup, keys, and network follow.
+This lab's rows come first, then the shared ones.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ The rows for this lab come first. The shared rows for setup, keys, and network f
 | `CLINotFoundError` *(expected, not yet observed)* | The source distribution was installed (for example on ARM64 Windows), so there is no bundled Claude Code binary | Install Claude Code natively, or set `cli_path` |
 | The first run hangs, or the binary is blocked or quarantined *(expected, not yet observed)* | Endpoint security scanning the bundled Claude Code binary on first launch | Wait and rerun; ask IT to allow it; or follow along with `--replay`, which never starts the binary |
 | `Not logged in` or `Invalid API key` *(expected, not yet observed)* | `ANTHROPIC_API_KEY` not in this process's environment; the SDK does not read `.env` | labkit loads `.env` into the environment on import; otherwise set it in the shell (bash `export ANTHROPIC_API_KEY=...`, PowerShell `$env:ANTHROPIC_API_KEY="..."`) |
-| The agent runs with no key set, or bills somewhere you did not expect *(expected, not yet observed)* | If you are signed in to Claude Code, the agent can run on that login when no key is set | Set `ANTHROPIC_API_KEY` so the lab bills where you expect. With both present in the live run of 2026-11-27, Claude Code printed that `ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login`. That was one machine and one run |
+| The agent runs with no key set, or bills somewhere you did not expect *(expected, not yet observed)* | If you are signed in to Claude Code, the agent can run on that login when no key is set | Set `ANTHROPIC_API_KEY` so the lab bills where you expect. With both present in the live run, Claude Code printed that `ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login` |
 | Connection or certificate errors from the agent while labs 01 to 04 work *(expected, not yet observed)* | Claude Code is a separate program: it reads `HTTPS_PROXY`, and takes extra certificates from `NODE_EXTRA_CA_CERTS`, not `SSL_CERT_FILE` (Claude Code network configuration docs) | Set `HTTPS_PROXY` and, behind TLS inspection, `NODE_EXTRA_CA_CERTS` to your company bundle (bash `export NODE_EXTRA_CA_CERTS=/path/to/bundle.pem`, PowerShell `$env:NODE_EXTRA_CA_CERTS="C:\path\to\bundle.pem"`) |
 | No `mcp__shop__` tools on the `[agent] session started` line, or the `[agent] MCP server shop:` line does not say `connected` *(expected, not yet observed)* | Wrong server path, or the server crashed on start | Run `uv run python labs/04-mcp-server/shop_server.py` by itself (Ctrl-C stops it); `check.py --only 1` checks the path |
 | `[agent] permission denied: ...`, and Claude says it cannot look things up *(expected, not yet observed)* | Tool names in `allowed_tools` do not match `mcp__shop__<tool>` (`dontAsk` denies the rest) | Copy the names from the `[agent] session started` line |
@@ -294,7 +294,7 @@ The rows for this lab come first. The shared rows for setup, keys, and network f
 
 ### Setup, keys, and network
 
-These rows are shared by every lab. They are [section 2.6 of the series spec](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these), reproduced here.
+Every lab has these rows. They come from [section 2.6 of the series spec](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these).
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -322,11 +322,11 @@ These rows are shared by every lab. They are [section 2.6 of the series spec](..
 
 ## What you can do now
 
-You can turn a tool server into a working agent in about 20 lines and explain what the Agent SDK supplies: the loop and the MCP client you wrote by hand, along with permissions and retries. "An agent needs a different kind of model call" is not true of the Agent SDK: it runs the same Messages API loop you wrote in labs 02 and 04, with `tool_use` going out and `tool_result` coming back, metered in the same input and output tokens. You can tell a customer when they would pick it over writing the loop themselves, or over Managed Agents.
+You can turn a tool server into a working agent in about 20 lines. The Agent SDK supplies the loop and the MCP client you wrote by hand, plus permissions and retries. It doesn't need a different kind of model call. It runs the same Messages API loop you wrote in labs 02 and 04, with `tool_use` going out and `tool_result` coming back, metered in the same input and output tokens. You can tell a customer when to pick it over writing the loop themselves, or over Managed Agents.
 
 ## Precisely speaking
 
-> Managed Agents (beta, header `managed-agents-2026-04-01`) is a separate API where Anthropic hosts the loop and a sandbox, so "not a different API" is true of the Agent SDK and not of every agent product. With a string `system_prompt`, your prompt replaces Claude Code's system prompt. Claude Code still adds some context of its own: in the recorded run the reply says the boots are back "tomorrow", and nothing your code sent held the day's date. `setting_sources=[]` still leaves some inputs in: Claude Code reads `~/.claude.json` and managed policy settings either way, and loads auto memory unless you turn it off, which is why this lab also sets `strict_mcp_config` and the auto memory variable. In the run recorded on 2026-11-27, the result's usage counted 6 plain input tokens, 1,662 written to the cache and 2,702 read from it, because Claude Code caches its prompt. The same result listed a second model beside `claude-opus-5-5`: 1,194 input tokens and 224 output tokens on `claude-haiku-5-5`, which the lab's code never names. That is one run; yours may differ.
+> Managed Agents (beta, header `managed-agents-2026-04-01`) is a separate API where Anthropic hosts the loop and a sandbox. So "not a different API" holds for the Agent SDK, not for every agent product. A string `system_prompt` replaces Claude Code's system prompt, but Claude Code still adds some context of its own. That is how the recorded reply knew the boots are back "tomorrow" when nothing your code sent held the date. `setting_sources=[]` doesn't keep everything out either. Claude Code reads `~/.claude.json` and managed policy settings either way, and loads auto memory unless you turn it off. That's why this lab also sets `strict_mcp_config` and the auto memory variable. In the recorded run, usage counted 6 plain input tokens, 1,662 written to the cache and 2,702 read from it, because Claude Code caches its prompt. The result also listed a second model beside `claude-opus-5-5`: 1,194 input tokens and 224 output tokens on `claude-haiku-5-5`, which the lab's code never names.
 
 ## Go further
 
@@ -338,4 +338,4 @@ uv run python labs/05-agent-sdk/solution.py "Is the HDLP-300 headlamp in stock?"
 
 The hook reference is at https://code.claude.com/docs/en/agent-sdk/python#hook-types. Optional, and only after a live run confirms it works: point the agent at a small local logging pass-through with `ANTHROPIC_BASE_URL` in `options.env`, so each `POST /v1/messages` prints.
 
-This task needs a key, and it has not been run for this sheet.
+It needs a key, and it has not been run for this sheet.

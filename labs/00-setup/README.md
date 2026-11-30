@@ -1,6 +1,6 @@
 # Lab 00: Check your setup
 
-Pre-work: do this the day before. It is not one of the six labs. There is no prediction and nothing to build: you run one check, and it tells you whether the labs will run on this machine.
+Pre-work for the day before. This isn't one of the six labs. There's no prediction and nothing to build. You run one check, and it tells you whether the labs will run on your machine.
 
 ## The question this lab settles
 
@@ -8,21 +8,21 @@ Will the labs run on this machine?
 
 ## Time
 
-10 minutes solo, 20 in a room. Both are estimates until a pilot measures them. The first `uv sync` downloads Python and the packages, which is why this is pre-work.
+10 minutes solo, 20 in a room. The first `uv sync` downloads Python and the packages, which is why this is pre-work.
 
 ## You will need
 
 * A terminal: bash, zsh, Git Bash, or PowerShell.
-* A network that lets uv download Python and the packages. The Agent SDK for Part 2 adds about 370 MB, so do not leave it for hotel Wi-Fi on the day.
+* A network that lets uv download Python and the packages. The Agent SDK for Part 2 adds about 370 MB, so don't leave it for hotel Wi-Fi on the day.
 * An API key from the Claude Console, if you have one.
-* No key? Add `--replay` to a command. It answers from the recordings in each lab's `fixtures/` folder, with no key and no network. The replies were recorded on 2026-11-27, in the labs' first live run.
-* What replay covers: `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
+* No key? Add `--replay` to a command. It answers from the recordings in each lab's `fixtures/` folder, recorded on 2026-11-27, with no key and no network.
+* `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
 
 ## Steps
 
-The commands are the same in bash, zsh, and PowerShell, except where a step shows both.
+The commands work in bash, zsh, and PowerShell unless a step shows both.
 
-**1. Install uv** from https://docs.astral.sh/uv/. Then open a new terminal, so the shell finds `uv`.
+**1. Install uv** from https://docs.astral.sh/uv/, then open a new terminal so the shell finds `uv`.
 
 **2. Clone the repository and install.** The clone command is in the main README. From the repository's folder, run:
 
@@ -32,7 +32,7 @@ uv sync
 
 For Part 2 (labs 04 to 06), also run `uv sync --extra agent` (about 370 MB).
 
-**3. Make your `.env` file.** Copy the example: bash `cp .env.example .env`, PowerShell `Copy-Item .env.example .env`. Open `.env` in your editor, put your key after `ANTHROPIC_API_KEY=`, and save it as UTF-8. Do not write it with a `>` redirect: in PowerShell that saves the file as UTF-16, which labkit refuses. No key yet? Skip this step.
+**3. Make your `.env` file.** Copy the example: bash `cp .env.example .env`, PowerShell `Copy-Item .env.example .env`. Open `.env` in your editor, put your key after `ANTHROPIC_API_KEY=`, and save it as UTF-8. Don't write it with a `>` redirect. In PowerShell that saves UTF-16, which labkit refuses. No key yet? Skip this step.
 
 **4. Run the doctor.**
 
@@ -40,9 +40,9 @@ For Part 2 (labs 04 to 06), also run `uv sync --extra agent` (about 370 MB).
 uv run python -m labkit.doctor
 ```
 
-With a key, also run `uv run python -m labkit.doctor --live`. That adds one call to `client.models.retrieve`, which the docs list as a Models API call; it produces no tokens.
+With a key, also run `uv run python -m labkit.doctor --live`. That adds one `client.models.retrieve` call, which uses no tokens.
 
-Each line says `ok`, `warn`, or `FAIL`, with advice. A `warn` is advice, not a failure. The doctor never prints more of your key than its first seven characters.
+Each line says `ok`, `warn`, or `FAIL`, with advice. A `warn` isn't a failure. The doctor never prints more than the first seven characters of your key.
 
 <details>
 <summary>Expected output (the shape; your versions and counts will differ)</summary>
@@ -64,7 +64,7 @@ On the machine that made the recordings, a run with `--replay` and no `.env` pri
 
 </details>
 
-**5. Send proof of pre-work.** Paste the doctor's last line, the one that starts with `labkit doctor`, where your facilitator asked: the event chat or a form.
+**5. Send proof of pre-work.** Paste the doctor's last line, the one that starts with `labkit doctor`, wherever your facilitator asked, such as the event chat or a form.
 
 ## Checkpoint
 
@@ -72,7 +72,7 @@ On the machine that made the recordings, a run with `--replay` and no `.env` pri
 uv run python labs/00-setup/check.py
 ```
 
-It runs the same checks as the doctor and passes when no line says `FAIL`. Add `--live` here too, with a key.
+It runs the doctor's checks and passes when no line says `FAIL`. With a key, add `--live` here too.
 
 <details>
 <summary>Expected output (the end of it)</summary>
@@ -84,7 +84,7 @@ CHECKPOINT PASSED  [00.1] The doctor reports no FAIL line
     Paste the line above that starts with `labkit doctor` where your facilitator asked.
 ```
 
-The `replay lab 01` line says `ok` when lab 01's finished file passes from its recording. If that recording is missing from your copy, the line is a `warn`, not a `FAIL`, so this checkpoint still passes. The first row under "If it fails" explains it.
+The `replay lab 01` line says `ok` when lab 01's finished file passes from its recording. If that recording is missing, the line is a `warn`, so the checkpoint still passes. See the first row under "If it fails".
 
 </details>
 
@@ -98,7 +98,7 @@ The `replay lab 01` line says `ok` when lab 01's finished file passes from its r
 | `import claude_agent_sdk` | The Agent SDK, which only lab 05 needs (a `warn` when it is missing) |
 | `.env` | A `.env` at the repo root that reads as UTF-8, and any stray `.env*` file, such as `.env.txt` |
 | `api key`, `api key shape`, `api key source` | The key starts with `sk-ant-` and holds no space, quote mark, line break, or placeholder text, and whether your shell or `.env` supplies it |
-| `LAB_REPLAY`, `LAB_RECORD` | Nothing is printed when these are unset or hold a value labkit can read, such as `1`. A value it cannot read is a `FAIL`: labkit would read it as off without saying so, and a run you meant for replay would be live |
+| `LAB_REPLAY`, `LAB_RECORD` | Silent when unset or set to a value labkit understands, such as `1`. Any other value is a `FAIL`, because labkit would quietly treat it as off and a run you meant for replay would go live |
 | `ANTHROPIC_BASE_URL`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE` | Which of these are set, and whether `SSL_CERT_FILE` points at a real file |
 | `replay lab 01` | Lab 01's finished file passes its checks from lab 01's recording |
 | `mcp stdio` | A local MCP server with one tool starts, and a call to it answers |
@@ -148,7 +148,7 @@ The rows below are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_S
 
 ## If your laptop will not install
 
-Open the repository in a GitHub Codespace. `.devcontainer/devcontainer.json` installs uv, syncs with the agent extra, and runs the doctor. It is written but not yet tested in a Codespace. Put your key in a Codespaces secret, never in a file.
+Open the repository in a GitHub Codespace. `.devcontainer/devcontainer.json` installs uv, syncs with the agent extra, and runs the doctor, though it hasn't been tested yet. Put your key in a Codespaces secret, never in a file.
 
 ## Next
 
