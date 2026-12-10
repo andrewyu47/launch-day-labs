@@ -6,14 +6,14 @@ The assistant's memory is files your code stores and hands back when Claude asks
 
 ## Three customer questions
 
-**"Where does the memory of my customers live?"** In storage your code chooses: a folder per customer in this lab, a database in production.
-Caveat: at rest it's your storage. When Claude reads a file, its text goes to the API like any other prompt content.
+"Where does the memory of my customers live?" In storage your code chooses, a folder per customer in this lab or a database in production.
+At rest it's your storage. When Claude reads a file, its text goes to the API like any other prompt content.
 
-**"Can one customer see another's memory?"** Only if your code points them at the same folder.
-Caveat: your handler maps `/memories` to real storage, so give each customer their own folder (or key prefix).
+"Can one customer see another's memory?" Only if your code points them at the same folder.
+Your handler maps `/memories` to real storage, so give each customer their own folder (or key prefix).
 
-**"Can we delete it?"** Yes. It's your file or row, so delete it.
-Caveat: that removes your copy. Text that earlier requests already sent to the API follows the API's retention rules, at https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+"Can we delete it?" Yes. It's your file or row, so delete it.
+That removes your copy. Text that earlier requests already sent to the API follows the API's retention rules at https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
 
 ## Who sends what to whom
 
@@ -34,9 +34,9 @@ Verified on 2026-11-27 against https://platform.claude.com/docs/en/agents-and-to
 
 ## Do not say
 
-* "Claude remembers your customers." Say instead: "Your app stores what Claude asks it to keep."
-* "The data never leaves your systems." Say instead: "It's stored in your systems. When Claude reads it, the text is sent to the API."
-* "Memory is a beta feature." Say instead: "The memory tool needs no beta header. Only the SDK's helper class has Beta in its name."
+* "Claude remembers your customers." Instead, say "Your app stores what Claude asks it to keep."
+* "The data never leaves your systems." Instead, say "It's stored in your systems. When Claude reads it, the text is sent to the API."
+* "Memory is a beta feature." Instead, say "The memory tool needs no beta header. Only the SDK's helper class has Beta in its name."
 
 ## The request shape
 

@@ -1,6 +1,6 @@
 # Lab 00: Check your setup
 
-Pre-work for the day before. This isn't one of the six labs. There's no prediction and nothing to build. You run one check, and it tells you whether the labs will run on your machine.
+Pre-work for the day before. This is setup, separate from the six labs, with no prediction and nothing to build. Run one check to see if the labs will run on your machine.
 
 ## The question this lab settles
 
@@ -8,23 +8,23 @@ Will the labs run on this machine?
 
 ## Time
 
-10 minutes solo, 20 in a room. The first `uv sync` downloads Python and the packages, which is why this is pre-work.
+10 minutes solo, 20 in a room. The first `uv sync` downloads Python and the packages, so do this beforehand.
 
 ## You will need
 
-* A terminal: bash, zsh, Git Bash, or PowerShell.
+* A terminal, like bash, zsh, Git Bash, or PowerShell.
 * A network that lets uv download Python and the packages. The Agent SDK for Part 2 adds about 370 MB, so don't leave it for hotel Wi-Fi on the day.
 * An API key from the Claude Console, if you have one.
-* No key? Add `--replay` to a command. It answers from the recordings in each lab's `fixtures/` folder, recorded on 2026-11-27, with no key and no network.
-* `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
+* If you don't have a key, add `--replay` to a command. It answers from the recordings in each lab's `fixtures/` folder, recorded on 2026-11-27, with no key and no network.
+* `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. Lab 05's live-only checks, the Go further tasks, and the "Now break it" runs in labs 01 and 05 still need a key.
 
 ## Steps
 
 The commands work in bash, zsh, and PowerShell unless a step shows both.
 
-**1. Install uv** from https://docs.astral.sh/uv/, then open a new terminal so the shell finds `uv`.
+1. Install uv from https://docs.astral.sh/uv/, then open a new terminal so the shell finds `uv`.
 
-**2. Clone the repository and install.** The clone command is in the main README. From the repository's folder, run:
+2. Clone the repository using the command in the main README, then run this from the repository folder:
 
 ```
 uv sync
@@ -32,9 +32,9 @@ uv sync
 
 For Part 2 (labs 04 to 06), also run `uv sync --extra agent` (about 370 MB).
 
-**3. Make your `.env` file.** Copy the example: bash `cp .env.example .env`, PowerShell `Copy-Item .env.example .env`. Open `.env` in your editor, put your key after `ANTHROPIC_API_KEY=`, and save it as UTF-8. Don't write it with a `>` redirect. In PowerShell that saves UTF-16, which labkit refuses. No key yet? Skip this step.
+3. Make your `.env` file. Copy the example with `cp .env.example .env` in bash or `Copy-Item .env.example .env` in PowerShell. Open `.env` in your editor, put your key after `ANTHROPIC_API_KEY=`, and save as UTF-8. Avoid using a `>` redirect in PowerShell, which saves UTF-16 that labkit refuses. Skip this step if you don't have a key yet.
 
-**4. Run the doctor.**
+4. Run the doctor.
 
 ```
 uv run python -m labkit.doctor
@@ -42,7 +42,7 @@ uv run python -m labkit.doctor
 
 With a key, also run `uv run python -m labkit.doctor --live`. That adds one `client.models.retrieve` call, which uses no tokens.
 
-Each line says `ok`, `warn`, or `FAIL`, with advice. A `warn` isn't a failure. The doctor never prints more than the first seven characters of your key.
+Each line prints `ok`, `warn`, or `FAIL` with advice (`warn` is fine, not a failure). The doctor never prints more than the first seven characters of your key.
 
 <details>
 <summary>Expected output (the shape; your versions and counts will differ)</summary>
@@ -64,7 +64,7 @@ On the machine that made the recordings, a run with `--replay` and no `.env` pri
 
 </details>
 
-**5. Send proof of pre-work.** Paste the doctor's last line, the one that starts with `labkit doctor`, wherever your facilitator asked, such as the event chat or a form.
+5. Paste the doctor's last line (starting with `labkit doctor`) wherever your facilitator asked, such as the event chat or a form.
 
 ## Checkpoint
 
@@ -113,10 +113,10 @@ The `replay lab 01` line says `ok` when lab 01's finished file passes from its r
 | `replay lab 01` fails with any other reason | Lab 01's finished file did not pass from its recording | Run `uv run python labs/01-first-call/check.py --solution --replay` to see the whole output, and show it to your facilitator |
 | `import claude_agent_sdk` is a `warn` *(expected, not yet observed)* | The Agent SDK is an optional extra | `uv sync --extra agent` before lab 05 |
 | `claude code binary` fails *(expected, not yet observed)* | The Agent SDK has no bundled binary for your platform (for example ARM64 Windows), and no `claude` is on your PATH | Install Claude Code natively before lab 05 |
-| `SSL_CERT_FILE` fails because the file does not exist *(expected, not yet observed)* | The variable points at a bundle that is gone | Unset it: bash `unset SSL_CERT_FILE`, PowerShell `Remove-Item Env:SSL_CERT_FILE` |
-| `ANTHROPIC_BASE_URL` is a `warn` *(expected, not yet observed)* | Every live call goes to that address instead of the Claude API | Unset it unless you meant it: bash `unset ANTHROPIC_BASE_URL`, PowerShell `Remove-Item Env:ANTHROPIC_BASE_URL` |
+| `SSL_CERT_FILE` fails because the file does not exist *(expected, not yet observed)* | The variable points at a bundle that is gone | Unset it with `unset SSL_CERT_FILE` in bash or `Remove-Item Env:SSL_CERT_FILE` in PowerShell |
+| `ANTHROPIC_BASE_URL` is a `warn` *(expected, not yet observed)* | Every live call goes to that address instead of the Claude API | Unset it unless you meant it (`unset ANTHROPIC_BASE_URL` in bash, `Remove-Item Env:ANTHROPIC_BASE_URL` in PowerShell) |
 | `mcp stdio` fails *(expected, not yet observed)* | The local MCP server did not start or did not answer | Rerun once, then show the line to your facilitator. Labs 04 and 05 need it |
-| `live call` fails *(expected, not yet observed)* | The line names the status: 401 (key), 403 (workspace or organization), 404 (model id), or a connection error | Follow the advice on the line. A 429 is a `warn`: wait, or use `--replay` |
+| `live call` fails *(expected, not yet observed)* | The line names the status (401 key, 403 workspace or organization, 404 model id, or connection error) | Follow the advice on the line. For a 429 `warn`, wait or use `--replay` |
 
 The rows below are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_SPEC.md#26-shared-failure-rows-every-sheet-reproduces-these)).
 
@@ -126,7 +126,7 @@ The rows below are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_S
 | --- | --- | --- |
 | `uv: command not found` (bash) or `uv is not recognized` (PowerShell) | uv is not installed, or the terminal was opened before installing it | Install from https://docs.astral.sh/uv/ and open a new terminal |
 | uv says its version is too old for this project | `[tool.uv] required-version` in `pyproject.toml` | `uv self update` |
-| uv cannot download Python or packages, or reports a certificate error | A corporate proxy or TLS inspection | Set `HTTPS_PROXY` (bash `export HTTPS_PROXY=http://proxy:port`, PowerShell `$env:HTTPS_PROXY="http://proxy:port"`); ask IT for the company root certificate; or open the repo in a Codespace (`.devcontainer/`) |
+| uv cannot download Python or packages, or reports a certificate error | A corporate proxy or TLS inspection | Set `HTTPS_PROXY` (bash `export HTTPS_PROXY=http://proxy:port`, PowerShell `$env:HTTPS_PROXY="http://proxy:port"`), ask IT for the company root certificate, or open the repo in a Codespace (`.devcontainer/`) |
 | The first `uv sync` takes minutes | It downloads Python and the packages; `uv sync --extra agent` adds about 370 MB for the Agent SDK | Run it the day before (lab 00 is pre-work) |
 | `ModuleNotFoundError: No module named 'labkit'` | The file was run with plain `python`, or with the editor's Run button | Run through `uv run python ...` from the repo root |
 | A system or conda Python is used | The command did not go through uv | `uv run` reads `.python-version` (3.12) and uses the repo's `.venv` |
@@ -135,9 +135,9 @@ The rows below are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_S
 | `... is not plain text (it looks like UTF-16 ...)` | `.env` was written with a PowerShell `>` redirect | Delete it and recreate it in your editor, saved as UTF-8 |
 | The doctor says the key has a quote mark or a space | Pasted with smart quotes or a line break | Copy it again from the Console into a plain-text editor |
 | `credit balance is too low` *(expected, not yet observed)* | A personal key with no credits | Add credits, use the room's key, or `--replay` |
-| `anthropic.APIConnectionError` or a timeout | No network, a captive portal (hotel Wi-Fi sign-in page), or a proxy you have not set | Open a browser page to clear the portal; set `HTTPS_PROXY`; or `--replay` |
+| `anthropic.APIConnectionError` or a timeout | No network, a captive portal (hotel Wi-Fi sign-in page), or a proxy you have not set | Open a browser page to clear the portal, set `HTTPS_PROXY`, or `--replay` |
 | `CERTIFICATE_VERIFY_FAILED` | `SSL_CERT_FILE` is set to a missing or stale bundle (conda sets one on some platforms). Without it, httpx2 uses the operating system trust store on macOS and Windows | Unset `SSL_CERT_FILE`. On Linux, WSL, or a container, point it at your company bundle |
-| `RateLimitError` (429) | Rate limits belong to the organization and workspace, not the key, so a room shares them | Wait and rerun; the facilitator staggers rows or switches rows to `--replay` |
+| `RateLimitError` (429) | Rate limits belong to the organization and workspace rather than the key, so a room shares them | Wait and rerun; the facilitator staggers rows or switches rows to `--replay` |
 | 529 `overloaded_error` *(expected, not yet observed)* | High load on the API | Rerun in a minute, or `--replay` |
 | The code looks right but the TODO is still reported open | The file was not saved | Save, then rerun |
 | `SyntaxError` with odd quote marks, or `IndentationError` | Code pasted from a slide or PDF with smart quotes, or mixed tabs and spaces | Retype the quotes; use the hint's code block, which is plain text |
@@ -148,7 +148,7 @@ The rows below are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_S
 
 ## If your laptop will not install
 
-Open the repository in a GitHub Codespace. `.devcontainer/devcontainer.json` installs uv, syncs with the agent extra, and runs the doctor, though it hasn't been tested yet. Put your key in a Codespaces secret, never in a file.
+Open the repository in a GitHub Codespace. `.devcontainer/devcontainer.json` installs uv, runs sync with the agent extra, and runs the doctor, though it hasn't been tested yet. Put your key in a Codespaces secret rather than a file.
 
 ## Next
 

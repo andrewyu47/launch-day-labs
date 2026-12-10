@@ -27,15 +27,15 @@ The async code is provided. You will not write any, apart from one `await` in TO
 * The repo, synced once with `uv sync`. That install includes the `mcp` package.
 * Nothing else for steps 1 to 4. The server runs on your machine and nothing calls the Claude API.
 * For steps 5 and 6, and for `solution.py`, a key in `.env` or the `--replay` flag. One pass of the checks used 2,672 input tokens and 230 output tokens, about $0.02.
-* **Read-and-run track.** If your Python is rusty, make the prediction and run `uv run python labs/04-mcp-server/solution.py` instead of doing the TODOs. Then join everyone for "Now break it" and "Say it to a customer". `check.py --solution` shows you the reveal.
+* If your Python is rusty, take the read-and-run track. Make the prediction and run `uv run python labs/04-mcp-server/solution.py` instead of doing the TODOs, then join everyone for "Now break it" and "Say it to a customer". `check.py --solution` shows you the reveal.
 
-**Replay.** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
+`LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, as do the "Now break it" runs in labs 01 and 05.
 
-With `--replay`, steps 5 and 6 answer from this lab's recording, `fixtures/lab04.json`, recorded on 2026-11-27. Your MCP server is never replayed: it runs for real in every mode.
+With `--replay`, steps 5 and 6 answer from this lab's recording, `fixtures/lab04.json`, recorded on 2026-11-27. Your MCP server is never replayed and runs for real in every mode.
 
 ## From the last lab
 
-From lab 02: the same loop and the same two tools. Only where the tools live is new.
+Lab 02's loop and two tools stay the same. Only where the tools live changes.
 
 ## Steps
 
@@ -99,7 +99,7 @@ uv run python labs/04-mcp-server/check.py --only 1
 
 ### Step 3: TODO 2, in `starter.py`
 
-Finish `to_claude_tool()`: turn one tool from the server's list into a tool definition for the Messages API. Then run:
+Finish `to_claude_tool()` to turn one tool from the server's list into a tool definition for the Messages API. Then run:
 
 ```
 uv run python labs/04-mcp-server/check.py --only 2
@@ -108,7 +108,7 @@ uv run python labs/04-mcp-server/check.py --only 2
 <details>
 <summary>Hint 1</summary>
 
-Return a dict with the keys from lab 02's `TOOLS` apart from `strict`: `name`, `description`, `input_schema`. Read each value from the attribute of `mcp_tool` with the same name. In mcp 2.x those names are snake_case, so it is `input_schema`, not `inputSchema`. Leave `strict` out. It needs `additionalProperties` set to false, and the server's schemas don't set it.
+Return a dict with the keys from lab 02's `TOOLS` apart from `strict` (`name`, `description`, and `input_schema`). Read each value from the attribute of `mcp_tool` with the same name. In mcp 2.x those names are snake_case, so use `input_schema` instead of `inputSchema`. Leave `strict` out. It needs `additionalProperties` set to false, and the server's schemas don't set it.
 
 </details>
 
@@ -127,7 +127,7 @@ Return a dict with the keys from lab 02's `TOOLS` apart from `strict`: `name`, `
 
 ### Step 4: TODO 3, in `starter.py`
 
-Finish `call_over_mcp()`: ask the server to run one tool, and shape its reply as a `tool_result` block. Then run:
+Finish `call_over_mcp()` to ask the server to run one tool and shape its reply as a `tool_result` block. Then run:
 
 ```
 uv run python labs/04-mcp-server/check.py --only 3
@@ -349,7 +349,7 @@ This lab's rows come first, then the shared ones.
 | `ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer ...` (observed offline, mcp 2.3.0) | Code or a tutorial written for mcp 1.x | `from mcp.server import MCPServer`, then `mcp = MCPServer("little-pika-shop")` |
 | `AttributeError: 'Tool' object has no attribute 'inputSchema'. Did you mean: 'input_schema'?` (observed offline, mcp 2.3.0) | v1 camelCase | `input_schema` (and `is_error`, `structured_content`) |
 | `ImportError: cannot import name 'McpError' from 'mcp' (...). Did you mean: 'MCPError'?` or `ImportError: cannot import name 'streamablehttp_client' from 'mcp.client.streamable_http'` (both observed offline, mcp 2.3.0) | v1 names | `MCPError`; for HTTP, `Client("http://.../mcp")`. The mcp v2 migration guide lists the other renames |
-| `ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)` (observed offline, mcp 2.3.0) | An error inside `async with Client(...)`, wrapped by anyio | The real error is the innermost one: read the last block of the traceback. labkit's `run_async` and `check.py` already unwrap it |
+| `ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)` (observed offline, mcp 2.3.0) | An error inside `async with Client(...)`, wrapped by anyio | Read the last block of the traceback for the innermost error. labkit's `run_async` and `check.py` already unwrap it |
 | `Failed to parse JSONRPC message from server`, then a traceback ending in `Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='...', input_type=str]` (observed offline, mcp 2.3.0, with a `print()` at import; the run went on). A hang or a timeout *(expected, not yet observed)* | Something printed to stdout in the server. `input_value` shows what was printed | Use `logging`, which writes to stderr, and remove `print` from the server |
 | The server's `SyntaxError` on stderr, then `mcp.shared.exceptions.MCPError: Connection closed` (observed offline, mcp 2.3.0) | A typo in `my_server.py` | Run `uv run python labs/04-mcp-server/my_server.py` alone to see the error. `check.py --only 1` names it too |
 | `can't open file '...': [Errno 2] No such file or directory` on stderr, then `MCPError: Connection closed` (observed offline, mcp 2.3.0) | A wrong server path, such as a relative path run from another folder | Build the path from `Path(__file__).parent`, and use `sys.executable` as the command |
@@ -390,14 +390,14 @@ Every lab has these rows. They come from [section 2.6 of the series spec](../../
 
 ## What you can do now
 
-You can put tools behind an MCP server once and reach them from your own code or from any MCP host, including Claude Code. MCP is not a feature of the model. Your program spoke MCP, and the model saw two plain tools. When a customer asks whether they need MCP, tell them what it buys: one tool server that many apps can share.
+You can put tools behind an MCP server once and call them from your own code or any MCP host, including Claude Code. Your program spoke MCP while the model just saw two plain tools, since MCP isn't a model feature. When a customer asks if they need MCP, tell them it lets many apps share one tool server.
 
 ## Precisely speaking
 
-> With the MCP connector (beta), the Messages API itself can act as the MCP client for a remote server. On the Claude API the request carries an `mcp_servers` entry and a matching `mcp_toolset` in `tools`, under the beta header `mcp-client-2026-09-15`. The connector supports tool calls only, and the server must be publicly reachable over HTTP, so a local stdio server like this one cannot be connected. That moves the client into Anthropic's API, not into the model. The model still never speaks MCP. An MCP server can also offer resources and prompts; this lab uses only its tools.
+> With the MCP connector (beta), the Messages API itself can act as the MCP client for a remote server. On the Claude API, the request carries an `mcp_servers` entry and a matching `mcp_toolset` in `tools`, under the beta header `mcp-client-2026-09-15`. The connector supports tool calls only, and the server must be publicly reachable over HTTP, so a local stdio server like this one cannot be connected. That puts the client inside Anthropic's API while the model still never speaks MCP. An MCP server can also offer resources and prompts, though this lab uses only its tools.
 
 ## Go further
 
-Serve the same file over Streamable HTTP. Change the last line of `my_server.py` to `mcp.run(transport="streamable-http", port=8765)`, and start it in a second terminal with `uv run python labs/04-mcp-server/my_server.py`. In `answer()`, change `Client(server)` to `Client("http://127.0.0.1:8765/mcp")`, then run the starter with a key. Then read the [MCP connector page](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) and write down what you would need to let Anthropic's API be the client instead.
+Serve the same file over Streamable HTTP. Change the last line of `my_server.py` to `mcp.run(transport="streamable-http", port=8765)` and start it in a second terminal with `uv run python labs/04-mcp-server/my_server.py`. In `answer()`, change `Client(server)` to `Client("http://127.0.0.1:8765/mcp")` and run the starter with a key. Read the [MCP connector page](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) and write down what you would need for Anthropic's API to be the client instead.
 
 This task hasn't been run. The address comes from the installed mcp 2.3.0 source, where `run(transport="streamable-http")` serves `http://127.0.0.1:<port>/mcp`.

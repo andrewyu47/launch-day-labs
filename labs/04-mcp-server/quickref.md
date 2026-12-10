@@ -2,15 +2,15 @@
 
 ## The answer
 
-MCP is how your app reaches tool servers; the model only ever sees plain tool definitions.
+MCP is how your app reaches tool servers, while the model only sees plain tool definitions.
 
 ## Customer questions
 
-**"Do we need MCP to use tools?"** No. Tools work as plain definitions in the request, as in lab 02. MCP is worth it when the same tools should serve several apps or hosts. *Keeps it true:* an MCP server is one more process to run and secure, so one app with two tools may not need it.
+**"Do we need MCP to use tools?"** No, tools work as plain definitions in the request, like in lab 02. MCP is worth it when several apps or hosts share the same tools. Keep in mind that an MCP server is one more process to run and secure, so one app with two tools may not need it.
 
-**"Does MCP give the model access to our systems?"** No more than any tool does. Your MCP client calls the server and decides what to send back. *Keeps it true:* the server reaches whatever its own code and credentials can reach, so scope them like any other service.
+**"Does MCP give the model access to our systems?"** No more than any tool does, since your MCP client calls the server and decides what to send back. The server reaches whatever its own code and credentials can reach, so scope them like any other service.
 
-**"Can Anthropic's API call our MCP server?"** Yes, with the MCP connector (beta), if the server is reachable over HTTP. It handles tool calls only. *Keeps it true:* a local stdio server like the lab's cannot be connected, and connector traffic is not eligible for zero data retention.
+**"Can Anthropic's API call our MCP server?"** Yes, with the MCP connector (beta), if the server is reachable over HTTP for tool calls only. A local stdio server like the lab's cannot connect, and connector traffic is not eligible for zero data retention.
 
 ## Who sends what to whom
 
@@ -29,16 +29,16 @@ The MCP connector, where Anthropic's API acts as the MCP client:
 | Google Cloud Vertex AI | no (not listed) | | |
 | Microsoft Foundry | yes | beta | `mcp-client-2025-11-20` |
 
-A local MCP client, as in this lab, needs no connector. The API sees only plain client tools, and lab 02's quickref covers where those are available. This table is written from the documentation and has not been run against a live account on any cloud platform.
+A local MCP client like the one in this lab needs no connector. The API sees only plain client tools, and lab 02's quickref covers where those are available. I pulled this table from the docs and have not tested it against a live account on any cloud platform.
 
 Verified on 2026-11-27 against https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 
 ## Do not say
 
-* "Claude speaks MCP." Say: "your app speaks MCP."
-* "MCP is a model feature." Say: "a protocol between apps and tool servers."
-* "The connector works with any MCP server." Say: "with a server reachable over HTTP, for tool calls."
-* "MCP replaces tool use." Say: "MCP delivers the tools; Claude still asks for them with tool_use."
+* "Claude speaks MCP." Instead say "your app speaks MCP."
+* "MCP is a model feature." Instead say "a protocol between apps and tool servers."
+* "The connector works with any MCP server." Instead say "with a server reachable over HTTP, for tool calls."
+* "MCP replaces tool use." Instead say "MCP delivers the tools; Claude still asks for them with tool_use."
 
 ## The request shape
 

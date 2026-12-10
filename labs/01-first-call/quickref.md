@@ -1,14 +1,14 @@
 # Lab 01 quick reference: who holds the conversation
 
-**The answer.** A plain API call carries no conversation state from one request to the next. Your app stores the conversation and sends all of it each time.
+A plain API call carries no conversation state from one request to the next. Your app stores the conversation and sends all of it each time.
 
 ## Customer questions
 
-**"Does Anthropic keep my users' chat history?"** Not from a plain call. Your app holds the history and sends it with every request. *Caveat:* that's conversation state, not data retention. For how long the API keeps inputs and outputs, see https://platform.claude.com/docs/en/manage-claude/api-and-data-retention. Message threads (beta) do keep a conversation, for minutes.
+"Does Anthropic keep my users' chat history?" Not from a plain call. Your app holds the history and sends it with every request. Conversation state is separate from data retention; for how long the API keeps inputs and outputs, see https://platform.claude.com/docs/en/manage-claude/api-and-data-retention. Message threads (beta) do keep a conversation, for minutes.
 
-**"Doesn't resending everything cost more?"** Yes. The input grows every turn, at the full input price. *Caveat:* not if you cache the prefix (prompt caching). Then the repeated part is read from the cache at a lower price.
+"Doesn't resending everything cost more?" Yes, the input grows every turn at the full input price. If you cache the prefix with prompt caching, the repeated part is read from the cache at a lower price.
 
-**"Can the API keep it for us?"** For short gaps, message threads (beta) keep a conversation on the server. For a hosted, stateful agent, use Managed Agents sessions. *Caveat:* a thread expires 5 minutes after its last request, and the docs still tell you to keep your own copy. Threads aren't ZDR eligible or on Amazon Bedrock.
+"Can the API keep it for us?" Message threads (beta) keep a conversation on the server for short gaps, and Managed Agents sessions handle a hosted, stateful agent. A thread expires 5 minutes after its last request, and the docs still tell you to keep your own copy. Threads aren't ZDR eligible or on Amazon Bedrock.
 
 ## Who sends what
 
@@ -41,9 +41,9 @@ Verified on 2026-11-27 against https://platform.claude.com/docs/en/build-with-cl
 
 ## Do not say
 
-* "The API keeps nothing." That sounds like a retention promise. Say: "A plain call carries no conversation state."
-* "Claude remembers you." Say: "Your app sends the history with each request."
-* "With threads you don't need to store history." Say: "Threads are a beta, best-effort store for short gaps. You still keep your own copy."
+* "The API keeps nothing." That sounds like a retention promise. Say "A plain call carries no conversation state."
+* "Claude remembers you." Say "Your app sends the history with each request."
+* "With threads you don't need to store history." Say "Threads are a beta, best-effort store for short gaps. You still keep your own copy."
 
 ## The request shape
 

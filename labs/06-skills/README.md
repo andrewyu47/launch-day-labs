@@ -23,16 +23,16 @@ How much of a skill does Claude see, and when?
 * A machine that passes lab 00: `uv run python -m labkit.doctor`.
 * A Claude API key in `.env`, in an organization where Skills and code execution are allowed.
 * About $0.08 for one pass, plus container time inside the free monthly hours. Uploading a skill is free. The lab's two questions used 16,336 input tokens and 650 output tokens.
-* **Read-and-run track.** If your Python is rusty, make the prediction, run `uv run python labs/06-skills/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs.
-* **Replay.** `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
-* **No key?** Add `--replay`. It answers from the three recordings in `fixtures/`, made on 2026-11-27: the upload and the two questions. Replay uploads nothing, so there is nothing to delete.
+* If your Python is rusty, take the read-and-run track: make the prediction, run `uv run python labs/06-skills/solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs.
+* `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
+* If you have no key, add `--replay`. It answers from the three recordings in `fixtures/`, made on 2026-11-27 for the upload and the two questions. Replay uploads nothing, so there is nothing to delete.
 * This lab does not run on Amazon Bedrock, where Skills and code execution aren't available. With `LAB_PROVIDER=bedrock` the lab stops with a message before it uploads anything.
 
 Little Pika Gear Co. and all of its data are invented for these labs.
 
 ## From the last lab
 
-From lab 05: the platform runs work for you. Here it runs in a container on Anthropic's side.
+In lab 05, the platform ran work for you. Here it runs in a container on Anthropic's side.
 
 ## Steps
 
@@ -40,7 +40,7 @@ Run every command from the repository root. Each one also works with `--replay` 
 
 ### 1. Read the skill
 
-Set `PREDICTION` in `labs/06-skills/starter.py` and save. Then open the folder `labs/06-skills/little-pika-returns/`:
+Set `PREDICTION` in `labs/06-skills/starter.py` and save. Open `labs/06-skills/little-pika-returns/`:
 
 ```
 little-pika-returns/
@@ -53,7 +53,7 @@ little-pika-returns/
 
 Read `SKILL.md`, then notice how short it is next to `POLICY.md`.
 
-The `data/` folder is a lab shortcut. The container has no network, so the skill carries a snapshot of the shop's data, and the lab copies it fresh before each upload. In production the order data comes from a tool call and is handed to the script.
+The `data/` folder is a lab shortcut. Because the container has no network, the skill carries a snapshot of the shop's data, copied fresh before each upload. In production the order data comes from a tool call and goes to the script.
 
 ### 2. TODO 1: the description, in `little-pika-returns/SKILL.md`
 
@@ -68,7 +68,7 @@ Checkpoint 1 makes no API call, so it needs no key.
 <details>
 <summary>Hint 1</summary>
 
-The description is one line of YAML between the two `---` lines: 1 to 1,024 characters, with no `<` or `>`. Write one sentence on what the skill does, then one that starts with "Use when". Wrap the value in double quotes, because a colon followed by a space would start a new YAML key.
+The description is one line of YAML between the two `---` lines, 1 to 1,024 characters, with no `<` or `>`. Write one sentence on what the skill does, then one starting with "Use when". Put double quotes around the value, since a colon followed by a space starts a new YAML key.
 
 </details>
 
@@ -97,13 +97,13 @@ Lab 06: 1 of 1 checkpoints passed.
 
 ### 3. TODO 2: the request, in `ask_with_skill()` in `starter.py`
 
-Make the Messages request that attaches the skill and offers the code execution tool. The loop around it is already written. It resends when Claude pauses a long server-side turn (`pause_turn`) and collects what Claude ran in the container. Save, then run:
+Make the Messages request that attaches the skill and offers the code execution tool. The loop around it is already written to resend when Claude pauses a long server-side turn (`pause_turn`) and collect what ran in the container. Save, then run:
 
 ```
 uv run python labs/06-skills/starter.py
 ```
 
-It uploads the folder and asks Rosa's return question with the skill attached, then asks an off-topic question with the same skill. Each command Claude runs in the container prints as a `[container]` line. Server-side steps take time, so a quiet terminal is normal. In the recorded run, the return answer arrived about 12 seconds after the skill was created, and the off-topic answer about 3 seconds after that. Allow a minute or more on your own run. That allowance is an estimate, not a measurement.
+This uploads the folder, asks Rosa's return question with the skill attached, and asks an off-topic question with the same skill. Each container command Claude runs prints as a `[container]` line. Server-side steps take time, so a quiet terminal is normal. In the recorded run, the return answer arrived about 12 seconds after skill creation, and the off-topic answer about 3 seconds later. Allow a minute or more on your own run (an estimate, not a measurement).
 
 In a room, add a label to your upload so the facilitator can tell the room's skills apart: bash `export LAB_LEARNER=yourname`, PowerShell `$env:LAB_LEARNER="yourname"`.
 
@@ -150,7 +150,7 @@ I can't confirm that. I don't have Little Pika Gear Co.'s product catalog or wha
 If you have questions about returning, refunding or exchanging something you've bought, I can help with that.
 ```
 
-In that run Claude opened `SKILL.md` with `view`, the container's file viewer. Then one command ran the script for the whole order and printed `POLICY.md`.
+In that run Claude opened `SKILL.md` with `view`, the container's file viewer, then ran one command to check the whole order and print `POLICY.md`.
 
 With a key, your first run saves the skill's id in `labs/06-skills/.skill_id`. Later runs upload a new version of the same skill instead of a new skill.
 
@@ -164,7 +164,7 @@ uv run python labs/06-skills/check.py
 
 ### 5. Clean up
 
-Delete the skill you uploaded. Deleting a skill deletes every version of it.
+Delete the skill you uploaded, which removes every version of it.
 
 ```
 uv run python labs/06-skills/starter.py --delete
@@ -174,7 +174,7 @@ uv run python labs/06-skills/starter.py --delete
 
 Run them all with `uv run python labs/06-skills/check.py`, or one with `--only N`.
 
-**1. The folder is a valid skill.** No API call. It checks the folder against the upload rules, then runs `check_return.py` with your own Python against the shop's rules on six order items.
+1. The folder is a valid skill. This makes no API call. It checks the folder against the upload rules, then runs `check_return.py` with your local Python against the shop's rules on six order items.
 
 ```
 uv run python labs/06-skills/check.py --only 1
@@ -191,7 +191,7 @@ A description that never says when to use the skill still passes, with a note: `
 
 </details>
 
-**2. Prediction check.** It uploads the skill and asks Rosa's question.
+2. Prediction check. Uploads the skill and asks Rosa's question.
 
 ```
 uv run python labs/06-skills/check.py --only 2
@@ -207,17 +207,17 @@ uv run python labs/06-skills/check.py --only 2
 CHECKPOINT PASSED  [06.2] Prediction check
 ```
 
-The command after "opened SKILL.md with" is whatever Claude ran. In the recorded run it was `view`, and another run may use `cat`. The check searches every Messages request your code built for `Pika return procedure v1`, a line that appears only in the body of `SKILL.md`. It skips the upload request, which carries the whole folder but goes to `/v1/skills`, not `/v1/messages`. It also skips assistant turns resent after a `pause_turn`, since those are Claude's own output and can include what `cat SKILL.md` printed.
+The command after "opened SKILL.md with" is whatever Claude ran (`view` in the recording, though another run might use `cat`). The check searches every Messages request your code built for `Pika return procedure v1`, a line that appears only in the body of `SKILL.md`. It skips the `/v1/skills` upload request, which carries the whole folder, and skips assistant turns resent after a `pause_turn`, since those are Claude's own output and can include what `cat SKILL.md` printed.
 
 </details>
 
-**3. The script decided, not the prompt.** Every line the container printed is read as JSON where it parses. One line must say the tent on PK-1001 can be returned, and one must say the stove cannot.
+3. The script decided, not the prompt. Parses any JSON lines the container printed. One line must say the tent on PK-1001 can be returned, and one must say the stove cannot.
 
-**4. The answer matches the shop's rules.** The last response ends with `end_turn`. A note, never a failure, if the answer leaves out either item or never says the stove was `used`.
+4. The answer matches the shop's rules. Checks that the last response ends with `end_turn`. Prints a note, not a failure, if the answer leaves out either item or never says the stove was `used`.
 
-**5. Closed when not needed.** It asks `Do you sell gift cards?` with the same skill attached. A note, never a failure, if Claude opens `SKILL.md` for it.
+5. Closed when not needed. Asks `Do you sell gift cards?` with the same skill attached. Prints a note, not a failure, if Claude opens `SKILL.md` for it.
 
-**6. Request hygiene.** Every Messages request uses `model()` and no sampling parameter. A request that continues a paused turn sends the assistant turn back unchanged, with the container id.
+6. Request hygiene. Checks that every Messages request uses `model()` and no sampling parameter, and that continuations after a paused turn send the assistant turn back unchanged with the container id.
 
 ```
 uv run python labs/06-skills/check.py
@@ -246,24 +246,24 @@ With a key, `check.py` uploads a new version of the skill saved in `.skill_id`, 
 
 ## Now break it
 
-Two minutes. Ask the off-topic question on its own:
+Take two minutes and ask the off-topic question on its own:
 
 ```
 uv run python labs/06-skills/starter.py --question "Do you sell gift cards?"
 ```
 
-Before you run it, write down whether Claude will open `SKILL.md` for this question. Then run it and read the `[container]` lines.
+Write down whether you think Claude will open `SKILL.md` for this question, then run it and check the `[container]` lines.
 
 <details>
 <summary>What to look for</summary>
 
-`[container] (no commands)`, or at least no command that touches `SKILL.md`. The recorded run printed `[container] (no commands)`. The skill was attached to this request too, so Claude had its name and description. It left the rest closed because the question wasn't about returns.
+`[container] (no commands)`, or at least no command touching `SKILL.md` (the recorded run printed `[container] (no commands)`). Because the skill was attached, Claude had its name and description, and left the rest closed since the question wasn't about returns.
 
 </details>
 
 ## Say it to a customer
 
-Two minutes, in pairs. The customer asks: "We have fifty procedures. Do we pay for fifty prompts on every request?" One partner answers aloud. Then compare the answer with the first question in [`quickref.md`](quickref.md).
+Take two minutes in pairs. A customer asks, "We have fifty procedures. Do we pay for fifty prompts on every request?" One partner answers aloud, then you both compare it with the first question in [`quickref.md`](quickref.md).
 
 ## If it fails
 
@@ -315,7 +315,7 @@ These rows are shared by every lab ([LAB_SPEC.md, section 2.6](../../LAB_SPEC.md
 
 ## What you can do now
 
-You can write the one line of a skill that is always in front of the model, its description, and show where the rest of it runs. A skill is not a long prompt on the API. After one upload, a request carries only the skill's id. Claude sees about 100 tokens of name and description until a question needs the rest, and then opens it in the code execution container. That's why twenty attached skills cost about 2,000 tokens of metadata instead of twenty long prompts.
+You can write a skill's description, the one line always in front of the model, and see where the rest of it runs. Uploading a skill once lets each request pass just the skill's id, so twenty attached skills cost about 2,000 tokens of metadata instead of twenty long prompts. Claude sees roughly 100 tokens of name and description until a question needs the rest, then opens the files in the code execution container.
 
 ## Precisely speaking
 

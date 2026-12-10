@@ -44,7 +44,7 @@ Open `labs/02-first-tool/starter.py` and read `TOOLS`. In each description, find
 
 ### Step 2: TODO 1 in `run_tool()`
 
-Run one of your two tools by name, in your own code, and wrap what it returns in a result dict. A tool name you never defined becomes an error result, not an exception. Then run checkpoint 1. It makes no API call, so you don't need a key.
+Run one of your two tools by name in your own code, and wrap the return value in a result dict. If the tool name isn't defined, return an error result instead of raising an exception. Run checkpoint 1 (no API call or key needed).
 
 ```
 uv run python labs/02-first-tool/check.py --only 1
@@ -76,13 +76,13 @@ Replace the TODO comment and the `raise` line with:
 
 ### Step 3: TODO 2a in `first_call()`
 
-Make one call that sends the question and offers Claude both tools. Then run your file:
+Make one call that sends the question and offers Claude both tools. Run your file:
 
 ```
 uv run python labs/02-first-tool/starter.py
 ```
 
-Read the `stop_reason` and `content blocks` lines it prints. As in lab 01, the block types may or may not start with `thinking`. The run then stops at TODO 2b. Now run the prediction check.
+Read the `stop_reason` and `content blocks` lines it prints. As in lab 01, the block types might start with `thinking`. The run stops at TODO 2b. Run the prediction check.
 
 ```
 uv run python labs/02-first-tool/check.py --only 2
@@ -114,7 +114,7 @@ Replace the TODO comment and the `raise` line with this, and keep the `return` b
 
 ### Step 4: TODO 2b in `next_messages()`
 
-Run every tool Claude asked for, and build the message list for the next call. Then run checkpoint 3. It makes no API call. Instead it feeds a ready-made response, with a thinking block and two tool requests, through your function.
+Run every tool Claude asked for and build the message list for the next call. Run checkpoint 3. It makes no API call, instead feeding a ready-made response with a thinking block and two tool requests through your function.
 
 ```
 uv run python labs/02-first-tool/check.py --only 3
@@ -149,9 +149,9 @@ Replace the TODO comment and the `raise` line with:
 
 ### Step 5: TODO 2c in `answer()`
 
-Write the loop. Ask Claude. If it's done, return the text. If it asked for tools, run them, add the results, and ask again. Stop after six tries.
+Write the loop to ask Claude. If it's done, return the text. If it asks for tools, run them, append the results, and ask again, stopping after six tries.
 
-Then run your file and watch for `[your code]` lines between the `[api]` lines.
+Run your file and watch for `[your code]` lines between the `[api]` lines.
 
 ```
 uv run python labs/02-first-tool/starter.py
@@ -205,7 +205,7 @@ A checkpoint prints `CHECKPOINT PASSED`, `NOT YET` (the next line names the open
 
 ### Checkpoint 1: Errors go back to Claude, not up your stack
 
-No API call. It calls your `run_tool()` with an order that doesn't exist, then a tool nobody defined, then a real order.
+No API call. It calls your `run_tool()` with a nonexistent order, an undefined tool, and then a real order.
 
 ```
 uv run python labs/02-first-tool/check.py --only 1
@@ -239,13 +239,13 @@ CHECKPOINT PASSED  [02.2] Prediction check
 Lab 02: 1 of 1 checkpoints passed.
 ```
 
-The first call came back with a request for `lookup_order` and stopped. `CALLS` was still empty, because nothing had looked anything up. Before you go on, guess how many API calls the whole answer will take. Checkpoint 4 prints the count.
+The first call returned a request for `lookup_order` and stopped. `CALLS` was still empty because nothing had run yet. Guess how many API calls the whole answer will take, then check the count in checkpoint 4.
 
 </details>
 
 ### Checkpoint 3: One message holds every result
 
-No API call. It feeds a ready-made response with a thinking block and two tool requests through your `next_messages()`. The list you return should hold the assistant turn unchanged, then one user message with a `tool_result` for each request. Each result carries its request's id and string content.
+No API call. It feeds a ready-made response with a thinking block and two tool requests through your `next_messages()`. Return the assistant turn unchanged, followed by one user message holding a `tool_result` for each request (with the request's id and string content).
 
 ```
 uv run python labs/02-first-tool/check.py --only 3
@@ -265,11 +265,11 @@ Lab 02: 1 of 1 checkpoints passed.
 
 ### Checkpoint 4: The answer uses what your code returned
 
-It runs `answer()` with a fresh client and reads the `tool_result` your code sent for `lookup_order`. The loop has to reach `end_turn` within six calls, and the answer has to give the restock day, 28. Wording alone never fails it.
+It runs `answer()` with a fresh client and reads the `tool_result` your code sent for `lookup_order`. The loop must reach `end_turn` within six calls, and the answer must give the restock day, 28. Wording alone won't fail it.
 
 ### Checkpoint 5: Request hygiene
 
-It reads every request your code sent. It looks for the model id, no sampling parameters, no forced tool, the same tools every time, and a `tool_result` for every `tool_use` at the start of the next message.
+It reads every request your code sent. It checks the model id, confirms there are no sampling parameters or forced tools, checks that `TOOLS` stays the same, and verifies a `tool_result` for every `tool_use` starts the next message.
 
 Checkpoints 4 and 5 run with the rest.
 
@@ -280,7 +280,7 @@ uv run python labs/02-first-tool/check.py
 <details>
 <summary>Expected output</summary>
 
-This is the recorded run, which `--replay` prints too (with `replay mode` in the first line). On your own live run, Claude's wording and the number of calls can differ. The checks look at what your code sent and returned, not at wording.
+This is the recorded run, which `--replay` prints too (with `replay mode` in the first line). On a live run, Claude's wording and call count might vary. The checks test what your code sent and returned, not the wording.
 
 ```
 Lab 02: checking starter.py in live mode (model claude-opus-5-5)
@@ -326,24 +326,24 @@ Two minutes. In `lookup_order()` in your file (`starter.py`, or `solution.py` on
     order["status"] = "delivered"
 ```
 
-Predict in one line what Claude will say about PK-1004 now. Then run your file (`solution.py` on the read-and-run track).
+Predict in one line what Claude will say about PK-1004 now, then run your file (`solution.py` on the read-and-run track).
 
 ```
 uv run python labs/02-first-tool/starter.py
 ```
 
-Replay always returns the recorded replies, so the answer can't change there. Run `uv run python labs/02-first-tool/check.py --only 4 --replay` instead (add `--solution` on the read-and-run track) and read why checkpoint 4 fails.
+Replay always returns the recorded replies, so the answer won't change there. Run `uv run python labs/02-first-tool/check.py --only 4 --replay` instead (add `--solution` on the read-and-run track) and read why checkpoint 4 fails.
 
 <details>
 <summary>What happened</summary>
 
-Live, Claude should say PK-1004 was delivered, because it knows only what your code returned. This edit hasn't been run live yet. In replay, checkpoint 4 fails with `the tool_result your code sent for lookup_order says status 'delivered'`, and a note says your requests differ from the recorded ones. Delete the line when you're done.
+Live, Claude should say PK-1004 was delivered because it only knows what your code returned (this edit hasn't been run live yet). In replay, checkpoint 4 fails with `the tool_result your code sent for lookup_order says status 'delivered'`, and notes that your requests differ from the recording. Delete the line when you're done.
 
 </details>
 
 ## Say it to a customer
 
-Two minutes, in pairs. The customer asks: "Can Claude get into our order database?" One partner answers out loud. Then compare with the first question in [`quickref.md`](quickref.md).
+Two minutes, in pairs. The customer asks: "Can Claude get into our order database?" One partner answers out loud. Compare your answer with the first question in [`quickref.md`](quickref.md).
 
 ## If it fails
 
@@ -352,7 +352,7 @@ Two minutes, in pairs. The customer asks: "Can Claude get into our order databas
 | `run_tool('lookup_order', {'order_id': 'PK-9999'}) raised AttributeError: 'dict' object has no attribute 'strip'` (observed offline, checkpoint 1) | `tool_input` was passed as one argument | Unpack it: `tools[name](**tool_input)` |
 | `run_tool('refund_everything', {}) raised KeyError: 'refund_everything'` (observed offline, checkpoint 1) | No case for a tool name you never defined | Return an error result with `is_error` True that names the tools you have |
 | `AttributeError: 'ThinkingBlock' object has no attribute 'text'` in checkpoint 4 (observed offline with hand-written test data; the recorded final reply starts with one too) | The loop reads `response.content[0].text`, and the final reply starts with a thinking block | Join the text blocks by type, as in Hint 2 of step 5 |
-| 400 that names `tool_use` ids without `tool_result` blocks after them *(expected, not yet observed; checkpoint 3 catches the cause offline)* | Results sent in separate messages, one missing, or text placed before them | One user message, one `tool_result` per `tool_use`, results first |
+| 400 that names `tool_use` ids without `tool_result` blocks after them *(expected, not yet observed; checkpoint 3 catches the cause offline)* | Results sent in separate messages, one missing, or text placed before them | Put all `tool_result` blocks first in a single user message, one per `tool_use` |
 | 400 that a `tool_use` id is unknown *(expected, not yet observed; checkpoint 3 catches the cause offline)* | Assistant turn appended as text, so the `tool_use` block was dropped | Append `response.content` unchanged |
 | 400 `tool_choice: type "tool" and "any" are not supported for this model.` (quoted from the docs; not yet captured; checkpoint 5 catches the cause in replay) | Forced tool choice | Remove `tool_choice`; name the tool in the prompt |
 | 400 about the schema *(expected, not yet observed; checkpoint 5 catches the cause in replay)* | `strict: True` with a schema missing `additionalProperties: False` | Use the schemas in `TOOLS` as given |
@@ -368,7 +368,7 @@ These rows are the same in every lab ([`LAB_SPEC.md`, section 2.6](../../LAB_SPE
 | --- | --- | --- |
 | `uv: command not found` (bash) or `uv is not recognized` (PowerShell) | uv is not installed, or the terminal was opened before installing it | Install from https://docs.astral.sh/uv/ and open a new terminal |
 | uv says its version is too old for this project | `[tool.uv] required-version` in `pyproject.toml` | `uv self update` |
-| uv cannot download Python or packages, or reports a certificate error | A corporate proxy or TLS inspection | Set `HTTPS_PROXY` (bash `export HTTPS_PROXY=http://proxy:port`, PowerShell `$env:HTTPS_PROXY="http://proxy:port"`); ask IT for the company root certificate; or open the repo in a Codespace (`.devcontainer/`) |
+| uv cannot download Python or packages, or reports a certificate error | A corporate proxy or TLS inspection | Set `HTTPS_PROXY` (bash `export HTTPS_PROXY=http://proxy:port`, PowerShell `$env:HTTPS_PROXY="http://proxy:port"`), ask IT for the company root certificate, or open the repo in a Codespace (`.devcontainer/`) |
 | The first `uv sync` takes minutes | It downloads Python and the packages; `uv sync --extra agent` adds about 370 MB for the Agent SDK | Run it the day before (lab 00 is pre-work) |
 | `ModuleNotFoundError: No module named 'labkit'` | The file was run with plain `python`, or with the editor's Run button | Run through `uv run python ...` from the repo root |
 | A system or conda Python is used | The command did not go through uv | `uv run` reads `.python-version` (3.12) and uses the repo's `.venv` |
@@ -376,9 +376,9 @@ These rows are the same in every lab ([`LAB_SPEC.md`, section 2.6](../../LAB_SPE
 | `.env` is ignored | Saved as `.env.txt` (Windows hides the extension), or not at the repo root | Rename it to exactly `.env` next to `pyproject.toml`; the doctor lists stray `.env*` files |
 | `... is not plain text (it looks like UTF-16 ...)` | `.env` was written with a PowerShell `>` redirect | Delete it and recreate it in your editor, saved as UTF-8 |
 | The doctor says the key has a quote mark or a space | Pasted with smart quotes or a line break | Copy it again from the Console into a plain-text editor |
-| `credit balance is too low` *(expected, not yet observed)* | A personal key with no credits | Add credits, use the room's key, or `--replay` |
-| `anthropic.APIConnectionError` or a timeout | No network, a captive portal (hotel Wi-Fi sign-in page), or a proxy you have not set | Open a browser page to clear the portal; set `HTTPS_PROXY`; or `--replay` |
-| `CERTIFICATE_VERIFY_FAILED` | `SSL_CERT_FILE` is set to a missing or stale bundle (conda sets one on some platforms). Without it, httpx2 uses the operating system trust store on macOS and Windows | Unset `SSL_CERT_FILE`. On Linux, WSL, or a container, point it at your company bundle |
+| `credit balance is too low` *(expected, not yet observed)* | A personal key with no credits | Add credits, use the room's key, or pass `--replay` |
+| `anthropic.APIConnectionError` or a timeout | No network, a captive portal (hotel Wi-Fi sign-in page), or an unset proxy | Open a browser page to clear the portal, set `HTTPS_PROXY`, or pass `--replay` |
+| `CERTIFICATE_VERIFY_FAILED` | `SSL_CERT_FILE` points to a missing or stale bundle (conda sets one on some platforms). Without it, httpx2 uses the OS trust store on macOS and Windows | Unset `SSL_CERT_FILE`. On Linux, WSL, or a container, point it at your company bundle |
 | `RateLimitError` (429) | Rate limits belong to the organization and workspace, not the key, so a room shares them | Wait and rerun; the facilitator staggers rows or switches rows to `--replay` |
 | 529 `overloaded_error` *(expected, not yet observed)* | High load on the API | Rerun in a minute, or `--replay` |
 | The code looks right but the TODO is still reported open | The file was not saved | Save, then rerun |
@@ -386,18 +386,18 @@ These rows are the same in every lab ([`LAB_SPEC.md`, section 2.6](../../LAB_SPE
 | Replay: `There is no recording for this step yet` | The step's recording is missing from your copy. The repository ships one for every lab step | Restore the lab's `fixtures/` folder from the repository (a fresh clone has it), or run the step live with a key |
 | Replay: `Your code just made API call N ... the recording for this step holds M` | Your loop makes an extra call, or you ran one step twice in a process | Compare your loop with Hint 2; each step runs in its own process |
 | Replay: `note: API call N: your request differs from the recorded one` | Your wording or order differs from the recording. Replies are still the recorded ones | Usually fine; the checks still test your requests |
-| Your editor's AI completion suggests `FastMCP`, `content[0].text`, `temperature`, or `inputSchema` | It learned from older code | Follow the sheet; these are the shapes this series corrects |
+| Your editor's AI completion suggests `FastMCP`, `content[0].text`, `temperature`, or `inputSchema` | It learned from older code | Follow the sheet; this series corrects those older patterns |
 
 ## What you can do now
 
-You can define a tool and run the loop. For tools you define, the model doesn't run anything. Claude asks for a lookup, your code runs it, and the model sees only what your code returns. That's the answer a customer's security team wants to hear.
+You can define a tool and run the loop. The model never runs the tools you define. Claude asks for a lookup, your code runs it, and the model only sees what you send back, which is what a customer's security team wants to hear.
 
 ## Precisely speaking
 
-> **Precisely speaking.** Server tools like web search, web fetch and code execution run on Anthropic's infrastructure, with no code of yours involved. That still isn't the model running code. The tool runs on Anthropic's side, and Claude reads its result. Lab 06 uses code execution.
+> Server tools like web search, web fetch, and code execution run on Anthropic's infrastructure without touching your code. Even then, the model isn't running code itself; Anthropic's side runs the tool and Claude reads the result. Lab 06 uses code execution.
 
 ## Go further
 
-Rewrite `answer()` with the SDK's tool runner. Decorate the two functions with `@beta_tool` (`from anthropic import beta_tool`) and call `client.beta.messages.tool_runner(...).until_done()`. The decorator turns each docstring into the tool's description, so give each function a docstring that says when to call it. Compare the line count. By default the runner keeps the conversation in a message thread, so its later requests carry only the new messages. Pass `thread=False` to see the same full-history requests your loop sends. Message threads are a beta that isn't ZDR eligible, and they aren't on Amazon Bedrock, or on Google Cloud when Google manages it. Pass `thread=False` there. You need a key for this. Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
+Rewrite `answer()` with the SDK's tool runner. Decorate both functions with `@beta_tool` (`from anthropic import beta_tool`) and call `client.beta.messages.tool_runner(...).until_done()`. Because the decorator uses each docstring as the tool description, add a docstring saying when to call it, then compare the line count. The runner keeps a message thread by default so later requests only carry new messages; pass `thread=False` to see the full-history requests your loop sends. Message threads are a beta, aren't ZDR eligible, and aren't available on Amazon Bedrock or Google-managed Google Cloud (pass `thread=False` there). You need an API key for this. Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
 
-What this page says about Amazon Bedrock is written from the documentation and has not been run against a live account.
+What this page says about Amazon Bedrock comes from the documentation and hasn't been tested against a live account.

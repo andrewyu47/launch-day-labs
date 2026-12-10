@@ -4,7 +4,7 @@
 
 Your code makes two calls to Claude. Call 1 sends one message: "Hi, my order number is PK-1002. Please keep it in mind." Claude replies.
 
-Same client object, same key, two seconds later. Call 2 sends one message: "What was my order number?"
+Same client object and same key, two seconds later. Call 2 sends one message: "What was my order number?"
 
 What does Claude answer?
 
@@ -28,21 +28,21 @@ Who holds the conversation?
 
 * Lab 00 done, so `uv sync` has run and you've run the doctor. Its `replay lab 01` line already ran this lab's finished file.
 * An API key in `.env` at the repo root, or the `--replay` flag. One run makes four calls. The recorded run used 486 input tokens and 423 output tokens, about $0.01.
-* No key? Add `--replay` to any command below. It answers from `fixtures/lab01.json`, recorded on 2026-11-27, with no network. Your requests are still real, and they still get checked.
+* No key? Add `--replay` to any command below. It answers from `fixtures/lab01.json`, recorded on 2026-11-27, with no network. Your requests are still real and still get checked.
 * `LAB_REPLAY=1` (or `--replay`) covers `check.py` and a plain run of `starter.py` or `solution.py` in every lab. It does not cover lab 05's live-only checks or any Go further task. Those need a key, and so do the "Now break it" runs in labs 01 and 05.
-* **Read-and-run track.** Rusty on Python? Make the prediction, run `solution.py`, then do "Now break it" and "Say it to a customer". Skip the TODOs.
+* Rusty on Python? Make the prediction, run `solution.py`, then do "Now break it" and "Say it to a customer" (the read-and-run track). Skip the TODOs.
 
 You work in `labs/01-first-call/starter.py`. `solution.py` next to it is the finished file.
 
 ## From the last lab
 
-From lab 00: a machine that passes `labkit.doctor`.
+From lab 00, you have a machine that passes `labkit.doctor`.
 
 ## Steps
 
 Every command below works as written in bash, zsh, and PowerShell, and each one takes `--replay`. Claude's wording changes from run to run, so the expected outputs show its replies as placeholders in parentheses.
 
-**1. Run the starter.** With `PREDICTION` set, run:
+1. Run the starter with `PREDICTION` set:
 
 ```
 uv run python labs/01-first-call/starter.py
@@ -59,12 +59,12 @@ NOT YET: TODO 1: make one Messages API call in ask() and return the text and the
 
 </details>
 
-**2. TODO 1, in `ask()` in `starter.py`.** Make one call with the model, the token cap, the system prompt, and the messages. Return the reply's text, then the response. Your code replaces the `raise NotImplementedError(...)` line.
+2. Complete TODO 1 in `ask()` in `starter.py`. Make one call with the model, token cap, system prompt, and messages. Return the reply's text, then the response. Replace the `raise NotImplementedError(...)` line with your code.
 
 <details>
 <summary>Hint 1</summary>
 
-`client.messages.create(model=..., max_tokens=..., system=..., messages=...)` makes the call and returns the response. The file already holds every value: `model()`, `MAX_TOKENS`, `SYSTEM`, and the `messages` argument. Read the text with `reply_text(response)`.
+`client.messages.create(model=..., max_tokens=..., system=..., messages=...)` makes the call and returns the response. The file already holds every value (`model()`, `MAX_TOKENS`, `SYSTEM`, and the `messages` argument). Read the text with `reply_text(response)`.
 
 </details>
 
@@ -83,15 +83,15 @@ NOT YET: TODO 1: make one Messages API call in ask() and return the text and the
 
 </details>
 
-**3. Run the starter again.**
+3. Run the starter again.
 
 ```
 uv run python labs/01-first-call/starter.py
 ```
 
-It makes calls 1 and 2, prints Claude's answer to call 2 and the block types in that reply, then stops at TODO 2.
+It makes calls 1 and 2, prints Claude's answer to call 2 and the block types in that reply, and stops at TODO 2.
 
-Look at the `content blocks:` line. A reply is a list of content blocks, and Claude decides on each request whether to think before it answers. If it thinks, the list starts with a `thinking` block and you see `content blocks: thinking, text`. If not, you see `content blocks: text`. So code that reads `response.content[0].text` works on some replies and raises `AttributeError` on others. That's why `reply_text()` picks out text blocks by type.
+Look at the `content blocks:` line. A reply is a list of content blocks, and Claude decides on each request whether to think before answering. If it thinks, the list starts with a `thinking` block and prints `content blocks: thinking, text`; otherwise you see `content blocks: text`. Code that reads `response.content[0].text` works on some replies and raises `AttributeError` on others, so `reply_text()` picks out text blocks by type.
 
 <details>
 <summary>Expected output</summary>
@@ -102,11 +102,11 @@ content blocks: text
 NOT YET: TODO 2: in remembering(), add both turns to messages and ask again with the whole list (in starter.py; did you save the file?)
 ```
 
-`content blocks: thinking, text` is just as correct. It's what the recording prints here. Three of the recording's four replies start with a thinking block.
+`content blocks: thinking, text` is just as correct, and it's what the recording prints here. Three of the recording's four replies start with a thinking block.
 
 </details>
 
-**4. Run the prediction check.**
+4. Run the prediction check.
 
 ```
 uv run python labs/01-first-call/check.py --only 1
@@ -114,12 +114,12 @@ uv run python labs/01-first-call/check.py --only 1
 
 Compare what it prints with checkpoint 1 under [Checkpoints](#checkpoints).
 
-**5. TODO 2, in `remembering()` in `starter.py`.** Ask with `messages` and keep the response as `first`. Add Claude's reply to `messages` as the assistant turn, content blocks unchanged. Add `follow_up` as a new user turn. Ask again with the whole list and keep the results as `answer` and `second`, because the `return` under the TODO reads those names. Your code replaces the `raise NotImplementedError(...)` line.
+5. Complete TODO 2 in `remembering()` in `starter.py`. Ask with `messages` and keep the response as `first`. Append Claude's reply to `messages` as the assistant turn with its content blocks unchanged, then append `follow_up` as a new user turn. Ask again with the whole list and keep the results as `answer` and `second` (the `return` under the TODO reads those names). Replace the `raise NotImplementedError(...)` line.
 
 <details>
 <summary>Hint 1</summary>
 
-`ask()` returns `(text, response)`. This is the list call 2 sends, where `first` is the response from call 1:
+`ask()` returns `(text, response)`. Call 2 sends this list, where `first` is the response from call 1:
 
 ```python
 [
@@ -143,7 +143,7 @@ Compare what it prints with checkpoint 1 under [Checkpoints](#checkpoints).
 
 </details>
 
-**6. Run every checkpoint.**
+6. Run every checkpoint.
 
 ```
 uv run python labs/01-first-call/check.py
@@ -151,14 +151,14 @@ uv run python labs/01-first-call/check.py
 
 All four should pass. [Checkpoints](#checkpoints) explains each one.
 
-**7. Run the finished lab, with a question of your own.**
+7. Run the finished lab with a question of your own.
 
 ```
 uv run python labs/01-first-call/starter.py
 uv run python labs/01-first-call/solution.py "Which order did I mention?"
 ```
 
-The first command runs your file. The second asks your question as the follow-up, once without the history and once with it. That one needs a key. With `--replay` it tells you so and asks the recorded question instead.
+The first command runs your file. The second asks your question as the follow-up, once without history and once with it. That second command needs a key; with `--replay` it says so and asks the recorded question instead.
 
 <details>
 <summary>Expected output</summary>
@@ -195,9 +195,9 @@ CHECKPOINT PASSED  [01.1] Prediction check
 Lab 01: 1 of 1 checkpoints passed.
 ```
 
-The `You predicted` line shows your letter. The answer is (b). Call 1 told Claude the number, but nothing from call 1 is in call 2's request, so Claude has no way to know it. Call 2 is a valid request on its own, so there's no error.
+The `You predicted` line shows your letter, and the answer is (b). Call 1 told Claude the number, but nothing from call 1 is in call 2's request, so Claude cannot know it. Call 2 is a valid request on its own, so there's no error.
 
-The check runs `forgetful()` and looks at the request your code sent. Call 2 should hold one message with no `PK-1002` in it, and the answer shouldn't name `PK-1002` either. With `--replay`, the first line says `replay mode` and a `REPLAY:` line says when the replies were recorded.
+The check runs `forgetful()` and inspects the request your code sent. Call 2 should hold one message with no `PK-1002` in it, and the answer shouldn't name `PK-1002` either. With `--replay`, the first line says `replay mode` and a `REPLAY:` line notes when the replies were recorded.
 
 </details>
 
@@ -214,7 +214,7 @@ uv run python labs/01-first-call/check.py --only 2
 CHECKPOINT PASSED  [01.2] Requests carry the history
 ```
 
-It runs `remembering()` and reads the last request, which should hold three messages in the order user, assistant, user. The first is the one call 1 sent. The assistant turn is call 1's list of content blocks, not a string, with the same block types. Claude's answer names `PK-1002`.
+It runs `remembering()` and checks that the last request holds three messages ordered user, assistant, user. The first matches call 1, the assistant turn is call 1's list of content blocks (not a string) with the same block types, and Claude's answer names `PK-1002`.
 
 </details>
 
@@ -232,7 +232,7 @@ CHECKPOINT PASSED  [01.3] You paid for the history
     input tokens: call 1 = (a number), call 2 = (a larger number)
 ```
 
-Call 2's `usage.input_tokens` is larger than call 1's because call 2 resends your first message and Claude's reply. The recording has 95 and 218. Each later turn makes the request bigger again, and you pay full input price for all of it unless you cache the prefix (prompt caching).
+Call 2's `usage.input_tokens` is larger than call 1's because call 2 resends your first message and Claude's reply (95 and 218 in the recording). Each later turn grows the request again, and you pay full input price for all of it unless you cache the prefix with prompt caching.
 
 </details>
 
@@ -249,7 +249,7 @@ uv run python labs/01-first-call/check.py --only 4
 CHECKPOINT PASSED  [01.4] Request hygiene
 ```
 
-Every request your code sent uses `model()` (`claude-opus-5-5` unless you set `LAB_MODEL`) and carries the system prompt. None holds a sampling parameter (`temperature`, `top_p`, `top_k`). anthropic 2.x refuses them before sending, and API version 2026-10-21 returns a 400 if they get through another way.
+Every request your code sent uses `model()` (`claude-opus-5-5` unless you set `LAB_MODEL`) and carries the system prompt. None holds a sampling parameter (`temperature`, `top_p`, `top_k`), because anthropic 2.x refuses them before sending and API version 2026-10-21 returns a 400 if they get through another way.
 
 </details>
 
@@ -264,7 +264,7 @@ In `remembering()` (in `starter.py`, or in `solution.py` on the read-and-run tra
     messages[1] = {"role": "assistant", "content": "Got it."}
 ```
 
-Predict in one line: what will Claude say your order number is? Then run:
+Write down a one-line prediction of what Claude will say your order number is, then run:
 
 ```
 uv run python labs/01-first-call/starter.py
@@ -273,15 +273,15 @@ uv run python labs/01-first-call/starter.py
 <details>
 <summary>What happens</summary>
 
-Not yet run live, but the `With history` line should name PK-9999. Claude never saw call 1. It knows only what your list says, and the docs say earlier turns don't have to come from Claude at all. Whoever holds the list decides what Claude remembers.
+Not yet run live, though the `With history` line should name PK-9999. Claude never saw call 1; it only sees the list you send, and the docs note that earlier turns don't have to come from Claude at all.
 
-You replaced Claude's reply too, on purpose. A reply can hold a thinking block, and on Opus 5.5 the API can return a 400 if a message before a thinking block has changed. A reply you write yourself has no thinking block. Checkpoint 2 fails while these lines are in, as it should. Delete them when you're done.
+You replaced Claude's reply on purpose too. A reply can hold a thinking block, and on Opus 5.5 the API can return a 400 if a message before a thinking block changed. A reply you write yourself has no thinking block. Checkpoint 2 fails while these lines are in, so delete them when you're done.
 
 </details>
 
 ## Say it to a customer
 
-Two minutes, in pairs. A customer asks: "Does Anthropic keep my users' chat history?" One partner answers out loud. Then compare with the first question in [quickref.md](quickref.md).
+Two minutes, in pairs. A customer asks: "Does Anthropic keep my users' chat history?" One partner answers out loud, then you both compare with the first question in [quickref.md](quickref.md).
 
 ## If it fails
 
@@ -325,12 +325,12 @@ These rows are the same in every lab ([LAB_SPEC.md, section 2.6](../../LAB_SPEC.
 
 ## What you can do now
 
-You can make a Messages API call and read its content blocks safely, whether or not Claude thought first. A plain call doesn't remember your conversation. Your code holds it and resends all of it every time. Now you can tell a customer why their chat app stores the history and sends it with each call.
+You can make a Messages API call and read its content blocks safely whether or not Claude thought first. Because a plain call doesn't remember your conversation, your code holds the history and resends it every time, and you can explain to a customer why their chat app works that way.
 
 ## Precisely speaking
 
-> **For the expert in the room.** The platform can keep a conversation if you ask it to. Message threads (beta, header `message-threads-2026-08-12`) let the API hold one between requests. A thread expires five minutes after its last request, and each stored response resets the clock. The API deletes it within an hour of its last use, and the docs still tell you to keep your own copy. The SDK's beta tool runner uses a thread by default; pass `thread=False` to turn that off. Threads aren't on Amazon Bedrock and aren't ZDR eligible. Managed Agents sessions are stateful too. On Opus 5.5, thinking blocks you send back stay in context and count as input tokens. None of this changes a plain call. What this page says about Amazon Bedrock comes from the documentation and has not been run against a live account.
+> If you want the server to hold a conversation, message threads (beta, header `message-threads-2026-08-12`) keep one between requests. A thread expires five minutes after its last request, each stored response resets the clock, and the API deletes it within an hour of its last use; the docs still tell you to keep your own copy. The SDK's beta tool runner uses a thread by default unless you pass `thread=False`. Threads aren't on Amazon Bedrock and aren't ZDR eligible. Managed Agents sessions are stateful too, and on Opus 5.5 any thinking blocks you send back stay in context and count as input tokens, though none of this changes a plain call. What this page says about Amazon Bedrock comes from the documentation and has not been run against a live account.
 
 ## Go further
 
-Before call 2 in `remembering()`, count the tokens of the list you are about to send with `client.messages.count_tokens(model=model(), system=SYSTEM, messages=messages)`. After the call, print its `input_tokens` next to `second.usage.input_tokens`. Docs: https://platform.claude.com/docs/en/build-with-claude/token-counting. This needs a key, since the recording has no token count in it.
+Before call 2 in `remembering()`, count the tokens of the list you are about to send with `client.messages.count_tokens(model=model(), system=SYSTEM, messages=messages)`. After the call, print its `input_tokens` next to `second.usage.input_tokens` (see https://platform.claude.com/docs/en/build-with-claude/token-counting). This needs a key, since the recording has no token count in it.
